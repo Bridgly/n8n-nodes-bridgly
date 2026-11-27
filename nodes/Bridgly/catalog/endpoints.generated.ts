@@ -84,6 +84,39 @@ export const endpoints: CatalogEndpoint[] = [
 		]
 	},
 	{
+		"id": "linkedin_get_full_profile",
+		"platform": "LinkedIn",
+		"title": "Fetch a full LinkedIn profile with every section",
+		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts and the recommendations the member received and gave. Costs 5 credits per request.",
+		"method": "POST",
+		"path": "/linkedin/get-full-profile",
+		"fields": [
+			{
+				"name": "memberIdentity",
+				"description": "The member's public identity — the slug in linkedin.com/in/<memberIdentity> — or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result scraped up to this many hours ago. A cached result costs no credits, and its `cachedAt` says when it was scraped. When no cached result is that recent, the data is scraped live at the normal price. Leave it out to always scrape live, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result and never scrape live. With `cacheMaxAgeHours`, only a result that recent is returned; without it, the latest cached result of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
 		"id": "linkedin_get_job",
 		"platform": "LinkedIn",
 		"title": "Fetch a LinkedIn job posting by URL",
