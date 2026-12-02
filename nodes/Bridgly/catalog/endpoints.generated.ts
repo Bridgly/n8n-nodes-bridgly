@@ -1237,7 +1237,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_companies",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn companies",
-		"description": "Find LinkedIn companies by keyword. Each result includes the company name, industry, location, follower count, description, logo and page link. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Find LinkedIn companies by keyword and/or filters (headquarters location IDs, industry IDs, headcount sizes and active hiring). Each result includes the company name, industry, location, follower count, description, logo and page link. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/search/companies",
 		"fields": [
@@ -1251,11 +1251,39 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "keyword",
-				"description": "Keyword(s) to search LinkedIn for, e.g. \"openai\", \"software engineer\", \"fintech\".",
-				"required": true,
+				"description": "Keyword(s) to search LinkedIn companies for, e.g. \"fintech\", \"software\". Optional when at least one filter is provided.",
+				"required": false,
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "locationIds",
+				"description": "Filter by headquarters location geo IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"region\"`, e.g. [\"102277331\"]).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "industryIds",
+				"description": "Filter by industry IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"industry\"`, e.g. [\"4\"] for Software Development).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companySizes",
+				"description": "Filter by company headcount brackets, e.g. [\"51-200\", \"201-500\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "hasJobs",
+				"description": "When true, only return companies actively hiring on LinkedIn.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
 			},
 			{
 				"name": "count",
@@ -1433,13 +1461,13 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_jobs",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn jobs",
-		"description": "Search LinkedIn job listings by keyword, with optional filters for location, hiring company, workplace type, experience level, job type and date posted. Each result includes the job title, company, location, salary when listed and posting date. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn job listings by keyword, with optional filters for location or geoId, distance, sort order, hiring companies, industries, workplace type, experience level, job type, date posted, Easy Apply, under 10 applicants, salary and job function. Each result includes the job title, company, location, salary when listed and posting date. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/search/jobs",
 		"fields": [
 			{
 				"name": "start",
-				"description": "Number of results to skip. Defaults to 0.",
+				"description": "Number of results to skip (0–999). Defaults to 0. LinkedIn serves at most the first 1,000 job listings per search.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "number",
@@ -1463,11 +1491,38 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "location",
-				"description": "Geographic location to filter jobs by, e.g. \"San Francisco Bay Area\", \"India\", \"Remote\". Defaults to \"United States\".",
+				"description": "Geographic location name to filter jobs by, e.g. \"San Francisco Bay Area\", \"India\", \"Remote\". Defaults to \"United States\" when neither `location` nor `geoId` is set.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "geoId",
+				"description": "Exact LinkedIn numeric geo ID to filter jobs by (from `/linkedin/sales-navigator/search/filters` with `type: \"region\"`, e.g. \"102277331\" for San Francisco). Prefer this over `location` for unambiguous matching.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "distance",
+				"description": "Maximum distance in miles from the chosen location (5, 10, 25, 50 or 100).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "sortBy",
+				"description": "Sort order for job listings: \"relevant\" (default) or \"recent\" (newest first).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"relevant",
+					"recent"
+				]
 			},
 			{
 				"name": "companyId",
@@ -1476,6 +1531,20 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "companyIds",
+				"description": "Only return jobs posted by these companies, given as numeric LinkedIn company IDs, e.g. [\"1441\", \"2135371\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "industryIds",
+				"description": "Filter by hiring company industry IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"industry\"`, e.g. [\"4\"]).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
 			},
 			{
 				"name": "workplaceType",
@@ -1533,6 +1602,73 @@ export const endpoints: CatalogEndpoint[] = [
 				]
 			},
 			{
+				"name": "easyApply",
+				"description": "When true, only return jobs with LinkedIn Easy Apply enabled.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "underTenApplicants",
+				"description": "When true, only return jobs with fewer than 10 applicants.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "salary",
+				"description": "Minimum annual salary bucket (USD).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"40k+",
+					"60k+",
+					"80k+",
+					"100k+",
+					"120k+",
+					"140k+",
+					"160k+",
+					"180k+",
+					"200k+"
+				]
+			},
+			{
+				"name": "jobFunction",
+				"description": "Filter by job function / department, e.g. \"engineering\", \"sales\", \"marketing\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"accounting",
+					"administrative",
+					"arts-and-design",
+					"business-development",
+					"community-and-social-services",
+					"consulting",
+					"education",
+					"engineering",
+					"entrepreneurship",
+					"finance",
+					"healthcare-services",
+					"human-resources",
+					"information-technology",
+					"legal",
+					"marketing",
+					"media-and-communication",
+					"military-and-protective-services",
+					"operations",
+					"product-management",
+					"program-and-project-management",
+					"purchasing",
+					"quality-assurance",
+					"real-estate",
+					"research",
+					"sales",
+					"customer-success-and-support"
+				]
+			},
+			{
 				"name": "cacheMaxAgeHours",
 				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
 				"required": false,
@@ -1553,7 +1689,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_posts",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn posts",
-		"description": "Search LinkedIn posts by keyword, sorted by relevance or newest first and optionally limited to a recent time window. Each result includes the post text, author, link and reaction, comment and share counts. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn posts by keyword, sorted by relevance or newest first and optionally filtered by date window, content type, publishing or mentioned companies, author company, author industry and author job title. Each result includes the post text, author, link and reaction, comment and share counts. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/search/posts",
 		"fields": [
@@ -1603,6 +1739,57 @@ export const endpoints: CatalogEndpoint[] = [
 					"past-week",
 					"past-month"
 				]
+			},
+			{
+				"name": "contentType",
+				"description": "Restrict to posts containing this media or content type.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"videos",
+					"images",
+					"liveVideos",
+					"documents",
+					"jobs",
+					"collaborativeArticles"
+				]
+			},
+			{
+				"name": "fromOrganizationIds",
+				"description": "Only return posts published by these company pages, given as numeric LinkedIn company IDs, e.g. [\"2135371\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "mentionsOrganizationIds",
+				"description": "Only return posts mentioning these companies, given as numeric LinkedIn company IDs, e.g. [\"2135371\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "authorCompanyIds",
+				"description": "Only return posts written by employees of these companies, given as numeric LinkedIn company IDs, e.g. [\"2135371\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "authorIndustryIds",
+				"description": "Only return posts written by authors in these industries (numeric IDs from `/linkedin/sales-navigator/search/filters` with `type: \"industry\"`, e.g. [\"4\"]).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "authorJobTitle",
+				"description": "Only return posts written by authors with this job title, e.g. \"CEO\" or \"Software Engineer\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
 			},
 			{
 				"name": "cacheMaxAgeHours",
@@ -1723,7 +1910,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_services",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn services",
-		"description": "Find professionals offering services on LinkedIn by keyword. Each result includes the provider's name, headline, location, the services they offer and their service page link. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Find professionals offering services on LinkedIn by keyword and optional location IDs. Each result includes the provider's name, headline, location, the services they offer and their service page link. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/search/services",
 		"fields": [
@@ -1748,6 +1935,740 @@ export const endpoints: CatalogEndpoint[] = [
 				"description": "Number of results to return (1–10). Defaults to 10.",
 				"required": false,
 				"defaultLabel": "10",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "locationIds",
+				"description": "Filter service providers by location geo IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"region\"`, e.g. [\"102277331\"]).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_sales_navigator_search_people",
+		"platform": "LinkedIn",
+		"title": "Search people in LinkedIn Sales Navigator",
+		"description": "Search LinkedIn professionals with Sales Navigator lead filters: keyword, current and past companies, company headcount and type, company headquarters, function, current and past job titles, seniority level, tenure, geography, postal code radius, industry, name, profile language, groups, schools, recent job changes and recent LinkedIn activity. Each result includes full current positions with company details and tenure, seniority levels, location, summary and spotlight badges. Up to 100 leads per call, up to the first 2,500 results. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/sales-navigator/search/people",
+		"fields": [
+			{
+				"name": "keyword",
+				"description": "Free-text keyword or boolean query across profiles, e.g. \"software engineer\" or \"CTO AND fintech\". Optional when at least one filter is provided.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "currentCompanies",
+				"description": "Include leads currently at these companies — accepts numeric company IDs (e.g. \"2135371\" from the Sales Navigator company typeahead), organization URNs, or company names (e.g. \"Stripe\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCurrentCompanies",
+				"description": "Exclude leads currently at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "pastCompanies",
+				"description": "Include leads who previously worked at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedPastCompanies",
+				"description": "Exclude leads who previously worked at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyHeadcounts",
+				"description": "Filter by current employer headcount brackets.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyTypes",
+				"description": "Filter by current employer ownership/organization type.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyHeadquartersIds",
+				"description": "Include leads whose current company is headquartered in these geo IDs (from the filter autocomplete endpoint with `type: \"region\"`, e.g. \"102277331\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCompanyHeadquartersIds",
+				"description": "Exclude leads whose current company is headquartered in these geo IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "functions",
+				"description": "Include leads in these job functions / departments.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedFunctions",
+				"description": "Exclude leads in these job functions / departments.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "currentTitles",
+				"description": "Include leads with these current job titles — accepts title text (e.g. \"Software Engineer\", \"VP of Sales\") or numeric title IDs from the filter autocomplete endpoint (`type: \"title\"`).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCurrentTitles",
+				"description": "Exclude leads with these current job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "pastTitles",
+				"description": "Include leads who previously held these job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedPastTitles",
+				"description": "Exclude leads who previously held these job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "seniorityLevels",
+				"description": "Include leads at these seniority levels.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedSeniorityLevels",
+				"description": "Exclude leads at these seniority levels.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsAtCurrentCompany",
+				"description": "Filter by tenure at current company.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsInCurrentPosition",
+				"description": "Filter by tenure in current role.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsOfExperience",
+				"description": "Filter by total years of professional experience.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "regionIds",
+				"description": "Include leads located in these geo IDs (from the filter autocomplete endpoint with `type: \"region\"`, e.g. \"102277331\" for San Francisco).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedRegionIds",
+				"description": "Exclude leads located in these geo IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "postalCode",
+				"description": "Filter leads within a mile radius of a postal code.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "location",
+						"description": "Postal code text (e.g. \"94105\") or a postal-code geo ID from the filter autocomplete endpoint with `type: \"postal_code\"` (e.g. \"102658434\").",
+						"required": true,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "radiusMiles",
+						"description": "Search radius in miles around the postal code: 1, 5, 10, 25, 35, 50, 75 or 100. Defaults to 5.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					}
+				]
+			},
+			{
+				"name": "industryIds",
+				"description": "Include leads in these industry IDs (from the filter autocomplete endpoint with `type: \"industry\"`, e.g. \"4\" for Software Development).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedIndustryIds",
+				"description": "Exclude leads in these industry IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "firstName",
+				"description": "Filter leads by first name, e.g. \"John\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "lastName",
+				"description": "Filter leads by last name, e.g. \"Smith\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "profileLanguages",
+				"description": "Filter by LinkedIn profile language.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "groupIds",
+				"description": "Filter leads who belong to these LinkedIn group IDs (from `/linkedin/search/groups`, e.g. \"62352\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "schoolIds",
+				"description": "Include leads who attended these school IDs (from the filter autocomplete endpoint with `type: \"school\"` or `/linkedin/search/schools`, e.g. \"1792\" for Stanford University).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedSchoolIds",
+				"description": "Exclude leads who attended these school IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "changedJobsRecently",
+				"description": "When true, only return leads who changed jobs in the last 90 days.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "postedOnLinkedInRecently",
+				"description": "When true, only return leads who posted on LinkedIn in the last 30 days.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "start",
+				"description": "Number of results to skip (0–2499). Defaults to 0. Sales Navigator serves at most the first 2,500 leads per search.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–100). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_sales_navigator_search_companies",
+		"platform": "LinkedIn",
+		"title": "Search companies in LinkedIn Sales Navigator",
+		"description": "Search LinkedIn companies with Sales Navigator account filters: keyword, annual revenue and currency, company headcount, headcount growth percentage, headquarters region or postal code radius, industry, follower count, department headcount and growth, Fortune rank, active hiring and recent activities (senior leadership changes, funding events). Each result includes name, description, industry, employee count and range, logo and spotlight badges. Up to 100 companies per call. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/sales-navigator/search/companies",
+		"fields": [
+			{
+				"name": "keyword",
+				"description": "Free-text keyword or boolean query across company profiles, e.g. \"fintech\" or \"AI AND payments\". Optional when at least one filter is provided.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "annualRevenue",
+				"description": "Filter companies by annual revenue (in millions) and currency (defaults to USD).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "min",
+						"description": "Minimum annual revenue in millions, e.g. 10 for 10M.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": false
+					},
+					{
+						"name": "max",
+						"description": "Maximum annual revenue in millions, e.g. 100 for 100M.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": false
+					},
+					{
+						"name": "currency",
+						"description": "Three-letter currency code for annual revenue. Defaults to \"USD\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"USD",
+							"AED",
+							"AUD",
+							"BRL",
+							"CAD",
+							"CNY",
+							"DKK",
+							"EUR",
+							"GBP",
+							"HKD",
+							"IDR",
+							"ILS",
+							"INR",
+							"JPY",
+							"NOK",
+							"NZD",
+							"RUB",
+							"SEK",
+							"SGD",
+							"THB",
+							"TRY",
+							"TWD"
+						]
+					}
+				]
+			},
+			{
+				"name": "companyHeadcounts",
+				"description": "Filter by company employee headcount brackets.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "headcountGrowthPercent",
+				"description": "Filter by overall company headcount growth percentage over the past year.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "min",
+						"description": "Minimum growth percentage (inclusive), e.g. 10 or -20.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "max",
+						"description": "Maximum growth percentage (inclusive), e.g. 50.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					}
+				]
+			},
+			{
+				"name": "regionIds",
+				"description": "Include companies headquartered in these geo IDs (from the filter autocomplete endpoint with `type: \"region\"`, e.g. \"102277331\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedRegionIds",
+				"description": "Exclude companies headquartered in these geo IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "postalCode",
+				"description": "Filter companies headquartered within a mile radius of a postal code.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "location",
+						"description": "Postal code text (e.g. \"94105\") or a postal-code geo ID from the filter autocomplete endpoint with `type: \"postal_code\"` (e.g. \"102658434\").",
+						"required": true,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "radiusMiles",
+						"description": "Search radius in miles around the postal code: 1, 5, 10, 25, 35, 50, 75 or 100. Defaults to 5.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					}
+				]
+			},
+			{
+				"name": "industryIds",
+				"description": "Include companies in these industry IDs (from the filter autocomplete endpoint with `type: \"industry\"`, e.g. \"4\" for Software Development).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedIndustryIds",
+				"description": "Exclude companies in these industry IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "followerCounts",
+				"description": "Filter by LinkedIn follower count brackets.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "departmentHeadcount",
+				"description": "Filter companies by employee headcount in a specific department.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "department",
+						"description": "Department / job function.",
+						"required": true,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"accounting",
+							"administrative",
+							"arts-and-design",
+							"business-development",
+							"community-and-social-services",
+							"consulting",
+							"education",
+							"engineering",
+							"entrepreneurship",
+							"finance",
+							"healthcare-services",
+							"human-resources",
+							"information-technology",
+							"legal",
+							"marketing",
+							"media-and-communication",
+							"military-and-protective-services",
+							"operations",
+							"product-management",
+							"program-and-project-management",
+							"purchasing",
+							"quality-assurance",
+							"real-estate",
+							"research",
+							"sales",
+							"customer-success-and-support"
+						]
+					},
+					{
+						"name": "min",
+						"description": "Minimum headcount in this department.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "max",
+						"description": "Maximum headcount in this department.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					}
+				]
+			},
+			{
+				"name": "departmentHeadcountGrowthPercent",
+				"description": "Filter companies by percentage headcount growth in a specific department.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "min",
+						"description": "Minimum growth percentage (inclusive), e.g. 10 or -20.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "max",
+						"description": "Maximum growth percentage (inclusive), e.g. 50.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "department",
+						"description": "Department / job function.",
+						"required": true,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"accounting",
+							"administrative",
+							"arts-and-design",
+							"business-development",
+							"community-and-social-services",
+							"consulting",
+							"education",
+							"engineering",
+							"entrepreneurship",
+							"finance",
+							"healthcare-services",
+							"human-resources",
+							"information-technology",
+							"legal",
+							"marketing",
+							"media-and-communication",
+							"military-and-protective-services",
+							"operations",
+							"product-management",
+							"program-and-project-management",
+							"purchasing",
+							"quality-assurance",
+							"real-estate",
+							"research",
+							"sales",
+							"customer-success-and-support"
+						]
+					}
+				]
+			},
+			{
+				"name": "fortuneRanks",
+				"description": "Filter by Fortune 500 ranking bracket.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "hiringOnLinkedIn",
+				"description": "When true, only return companies actively hiring on LinkedIn.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "recentActivities",
+				"description": "Filter by recent company signals: senior leadership changes in the last 3 months or funding events in the past 12 months.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "start",
+				"description": "Number of results to skip (0–1599). Defaults to 0.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–100). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_sales_navigator_typeahead_companies",
+		"platform": "LinkedIn",
+		"title": "Autocomplete companies in LinkedIn Sales Navigator",
+		"description": "Look up companies through the Sales Navigator company dropdown typeahead. Returns lightweight company matches with numeric company ID, name, industry, employee count range, headquarters address and logo. This list is not paginated: one request returns up to 25 matches, best match first. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/sales-navigator/typeahead/companies",
+		"fields": [
+			{
+				"name": "query",
+				"description": "Company name or prefix to look up in the Sales Navigator company dropdown typeahead, e.g. \"Stripe\" or \"OpenAI\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–25). Defaults to 25.",
+				"required": false,
+				"defaultLabel": "25",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_sales_navigator_search_filters",
+		"platform": "LinkedIn",
+		"title": "Autocomplete LinkedIn search filter IDs",
+		"description": "Resolve a location (region or postal code), industry, school or job title name into the numeric LinkedIn IDs accepted by Sales Navigator and LinkedIn search filters. This list is not paginated: one request returns up to 25 matches, best match first. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/sales-navigator/search/filters",
+		"fields": [
+			{
+				"name": "type",
+				"description": "Filter category to autocomplete: \"region\" (cities, states, countries), \"postal_code\" (ZIP/postal locations), \"industry\", \"school\" or \"title\" (job titles).",
+				"required": true,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"region",
+					"postal_code",
+					"industry",
+					"school",
+					"title"
+				]
+			},
+			{
+				"name": "query",
+				"description": "Search text to match filter values against, e.g. \"San Francisco\", \"94105\", \"Software\", \"Stanford\" or \"Product Manager\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–25). Defaults to 25.",
+				"required": false,
+				"defaultLabel": "25",
 				"type": "number",
 				"integer": true
 			},
