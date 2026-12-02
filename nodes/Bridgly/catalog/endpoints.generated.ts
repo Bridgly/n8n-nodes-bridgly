@@ -6588,6 +6588,294 @@ export const endpoints: CatalogEndpoint[] = [
 		]
 	},
 	{
+		"id": "instagram_user_reposts",
+		"platform": "Instagram",
+		"title": "Instagram: List posts reposted by a profile",
+		"description": "List posts and Reels reposted on a public Instagram profile, including captions, media links, engagement counts, coauthors and original owner details. Continue with nextCursor. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/user-reposts",
+		"fields": [
+			{
+				"name": "username",
+				"description": "Instagram username, or the profile link, e.g. \"instagram\" or \"https://www.instagram.com/instagram/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–10). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_similar_accounts",
+		"platform": "Instagram",
+		"title": "Instagram: Get similar accounts for a profile",
+		"description": "Get the accounts Instagram suggests as similar to a profile, including usernames, full names, profile pictures, verified and private flags and suggestion context. This list is not paginated: one request returns the suggested accounts we could get. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/similar-accounts",
+		"fields": [
+			{
+				"name": "username",
+				"description": "Instagram username, or the profile link, e.g. \"instagram\" or \"https://www.instagram.com/instagram/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_hashtag",
+		"platform": "Instagram",
+		"title": "Instagram: Get hashtag details",
+		"description": "Get metadata for an Instagram hashtag by name or link: hashtag ID, canonical name, URL, total post count, formatted post count, subtitle and whether it is trending. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/hashtag",
+		"fields": [
+			{
+				"name": "hashtag",
+				"description": "Hashtag with or without the #, or its link, e.g. \"sunset\" or \"https://www.instagram.com/explore/tags/sunset/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_search_hashtags",
+		"platform": "Instagram",
+		"title": "Instagram: Search hashtags",
+		"description": "Search Instagram hashtags by keyword, returning each hashtag’s ID, name, URL, post count and summary subtitle. This list is not paginated: one request returns the matching hashtags we could get, which is not always every match. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/search-hashtags",
+		"fields": [
+			{
+				"name": "query",
+				"description": "Keyword or hashtag to search for, with or without the leading #, e.g. \"travel\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_search_locations",
+		"platform": "Instagram",
+		"title": "Instagram: Search locations",
+		"description": "Search Instagram locations by place name, city or landmark, optionally biased by latitude and longitude. Returns location IDs (usable with getLocation and getLocationPosts), names, subtitles, URLs and coordinates. This list is not paginated: one request returns the matching locations we could get, which is not always every match. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/search-locations",
+		"fields": [
+			{
+				"name": "query",
+				"description": "Place name, city, venue or landmark to search for, e.g. \"Eiffel Tower\" or \"Paris\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "latitude",
+				"description": "Optional latitude to bias results toward an area.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": false
+			},
+			{
+				"name": "longitude",
+				"description": "Optional longitude to bias results toward an area.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": false
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_search_music",
+		"platform": "Instagram",
+		"title": "Instagram: Search music tracks",
+		"description": "Search Instagram music tracks by song title, artist name or keyword. Returns audio IDs (usable with getAudio and getAudioReels), titles, artists, durations, cover art, 30-second audio previews, highlight timestamps and trending flags. This list is not paginated: one request returns the matching tracks we could get, which is not always every match. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/search-music",
+		"fields": [
+			{
+				"name": "query",
+				"description": "Song title, artist name or keyword to search Instagram music for, e.g. \"Taylor Swift\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_trending_music",
+		"platform": "Instagram",
+		"title": "Instagram: Get trending music tracks",
+		"description": "Get the trending music tracks Instagram is featuring right now, with audio IDs (usable with getAudio and getAudioReels), titles, artists, durations, Reel counts, cover art, 30-second audio previews and highlight timestamps. This list is not paginated: one request returns the trending tracks we could get. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/trending-music",
+		"fields": [
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_story",
+		"platform": "Instagram",
+		"title": "Instagram: Get a single story by ID or link",
+		"description": "Get one public Instagram Story by its numeric story ID or story link, including image and video download URLs, media renditions, dimensions, duration, publish and expiration times, owner details and stickers. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/story",
+		"fields": [
+			{
+				"name": "storyId",
+				"description": "Numeric story ID, or a story link, e.g. \"4042783334026277316\" or \"https://www.instagram.com/stories/natgeo/4042783334026277316/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
 		"id": "tiktok_get_user",
 		"platform": "TikTok",
 		"title": "Fetch a TikTok user by username",
