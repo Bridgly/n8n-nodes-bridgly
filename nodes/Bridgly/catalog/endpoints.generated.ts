@@ -1259,14 +1259,14 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "locationIds",
-				"description": "Filter by headquarters location geo IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"region\"`, e.g. [\"102277331\"]).",
+				"description": "Only return companies with a location in these geo IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"region\"`, e.g. [\"102277331\"]).",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
 			},
 			{
-				"name": "industryIds",
-				"description": "Filter by industry IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"industry\"`, e.g. [\"4\"] for Software Development).",
+				"name": "industries",
+				"description": "Filter by industry, e.g. [\"software-development\"].",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
@@ -1514,17 +1514,6 @@ export const endpoints: CatalogEndpoint[] = [
 				"input": "text"
 			},
 			{
-				"name": "sortBy",
-				"description": "Sort order for job listings: \"relevant\" (default) or \"recent\" (newest first).",
-				"required": false,
-				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"relevant",
-					"recent"
-				]
-			},
-			{
 				"name": "companyId",
 				"description": "Only return jobs posted by this company, given as its numeric LinkedIn company ID (the `id` from the company endpoint, or `companyId` on a job result), e.g. \"1441\".",
 				"required": false,
@@ -1535,13 +1524,6 @@ export const endpoints: CatalogEndpoint[] = [
 			{
 				"name": "companyIds",
 				"description": "Only return jobs posted by these companies, given as numeric LinkedIn company IDs, e.g. [\"1441\", \"2135371\"].",
-				"required": false,
-				"defaultLabel": null,
-				"type": "stringArray"
-			},
-			{
-				"name": "industryIds",
-				"description": "Filter by hiring company industry IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"industry\"`, e.g. [\"4\"]).",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
@@ -1635,37 +1617,46 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "jobFunction",
-				"description": "Filter by job function / department, e.g. \"engineering\", \"sales\", \"marketing\".",
+				"description": "Restrict to jobs in this job function, e.g. \"engineering\".",
 				"required": false,
 				"defaultLabel": null,
 				"type": "enum",
 				"options": [
-					"accounting",
+					"accounting-auditing",
 					"administrative",
-					"arts-and-design",
+					"advertising",
+					"analyst",
+					"art-creative",
 					"business-development",
-					"community-and-social-services",
 					"consulting",
+					"customer-service",
+					"design",
+					"distribution",
 					"education",
 					"engineering",
-					"entrepreneurship",
 					"finance",
-					"healthcare-services",
+					"general-business",
+					"health-care-provider",
 					"human-resources",
 					"information-technology",
 					"legal",
+					"management",
+					"manufacturing",
 					"marketing",
-					"media-and-communication",
-					"military-and-protective-services",
-					"operations",
+					"other",
 					"product-management",
-					"program-and-project-management",
+					"production",
+					"project-management",
+					"public-relations",
 					"purchasing",
 					"quality-assurance",
-					"real-estate",
 					"research",
 					"sales",
-					"customer-success-and-support"
+					"science",
+					"strategy-planning",
+					"supply-chain",
+					"training",
+					"writing-editing"
 				]
 			},
 			{
@@ -1748,11 +1739,9 @@ export const endpoints: CatalogEndpoint[] = [
 				"type": "enum",
 				"options": [
 					"videos",
-					"images",
-					"liveVideos",
+					"photos",
 					"documents",
-					"jobs",
-					"collaborativeArticles"
+					"jobs"
 				]
 			},
 			{
@@ -1777,8 +1766,8 @@ export const endpoints: CatalogEndpoint[] = [
 				"type": "stringArray"
 			},
 			{
-				"name": "authorIndustryIds",
-				"description": "Only return posts written by authors in these industries (numeric IDs from `/linkedin/sales-navigator/search/filters` with `type: \"industry\"`, e.g. [\"4\"]).",
+				"name": "authorIndustries",
+				"description": "Only return posts written by authors in these industries, e.g. [\"software-development\"].",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
@@ -2151,15 +2140,15 @@ export const endpoints: CatalogEndpoint[] = [
 				]
 			},
 			{
-				"name": "industryIds",
-				"description": "Include leads in these industry IDs (from the filter autocomplete endpoint with `type: \"industry\"`, e.g. \"4\" for Software Development).",
+				"name": "industries",
+				"description": "Include leads in these industries, e.g. [\"software-development\"].",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
 			},
 			{
-				"name": "excludedIndustryIds",
-				"description": "Exclude leads in these industry IDs.",
+				"name": "excludedIndustries",
+				"description": "Exclude leads in these industries.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
@@ -2183,13 +2172,6 @@ export const endpoints: CatalogEndpoint[] = [
 			{
 				"name": "profileLanguages",
 				"description": "Filter by LinkedIn profile language.",
-				"required": false,
-				"defaultLabel": null,
-				"type": "stringArray"
-			},
-			{
-				"name": "groupIds",
-				"description": "Filter leads who belong to these LinkedIn group IDs (from `/linkedin/search/groups`, e.g. \"62352\").",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
@@ -2399,15 +2381,15 @@ export const endpoints: CatalogEndpoint[] = [
 				]
 			},
 			{
-				"name": "industryIds",
-				"description": "Include companies in these industry IDs (from the filter autocomplete endpoint with `type: \"industry\"`, e.g. \"4\" for Software Development).",
+				"name": "industries",
+				"description": "Include companies in these industries, e.g. [\"software-development\"].",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
 			},
 			{
-				"name": "excludedIndustryIds",
-				"description": "Exclude companies in these industry IDs.",
+				"name": "excludedIndustries",
+				"description": "Exclude companies in these industries.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "stringArray"
@@ -2644,21 +2626,20 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "type",
-				"description": "Filter category to autocomplete: \"region\" (cities, states, countries), \"postal_code\" (ZIP/postal locations), \"industry\", \"school\" or \"title\" (job titles).",
+				"description": "Filter category to autocomplete: \"region\" (cities, states, countries), \"postal_code\" (ZIP/postal locations), \"school\" or \"title\" (job titles).",
 				"required": true,
 				"defaultLabel": null,
 				"type": "enum",
 				"options": [
 					"region",
 					"postal_code",
-					"industry",
 					"school",
 					"title"
 				]
 			},
 			{
 				"name": "query",
-				"description": "Search text to match filter values against, e.g. \"San Francisco\", \"94105\", \"Software\", \"Stanford\" or \"Product Manager\".",
+				"description": "Search text to match filter values against, e.g. \"San Francisco\", \"94105\", \"Stanford\" or \"Product Manager\".",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
