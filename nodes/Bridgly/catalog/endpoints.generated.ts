@@ -1461,7 +1461,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_jobs",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn jobs",
-		"description": "Search LinkedIn job listings by keyword, with optional filters for location or geoId, distance, sort order, hiring companies, industries, workplace type, experience level, job type, date posted, Easy Apply, under 10 applicants, salary and job function. Each result includes the job title, company, location, salary when listed and posting date. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn job listings by keyword, with optional filters for location or geoId, distance, hiring companies, date posted, Easy Apply and under 10 applicants. Each result includes the job title, company, location, salary when listed and posting date. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/search/jobs",
 		"fields": [
@@ -1529,49 +1529,6 @@ export const endpoints: CatalogEndpoint[] = [
 				"type": "stringArray"
 			},
 			{
-				"name": "workplaceType",
-				"description": "Restrict to jobs with this workplace arrangement.",
-				"required": false,
-				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"on-site",
-					"remote",
-					"hybrid"
-				]
-			},
-			{
-				"name": "experienceLevel",
-				"description": "Restrict to jobs at this seniority level.",
-				"required": false,
-				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"internship",
-					"entry-level",
-					"associate",
-					"mid-senior",
-					"director",
-					"executive"
-				]
-			},
-			{
-				"name": "jobType",
-				"description": "Restrict to jobs with this employment type.",
-				"required": false,
-				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"full-time",
-					"part-time",
-					"contract",
-					"temporary",
-					"internship",
-					"volunteer",
-					"other"
-				]
-			},
-			{
 				"name": "datePosted",
 				"description": "Restrict to posts published within a recent window.",
 				"required": false,
@@ -1596,68 +1553,6 @@ export const endpoints: CatalogEndpoint[] = [
 				"required": false,
 				"defaultLabel": null,
 				"type": "boolean"
-			},
-			{
-				"name": "salary",
-				"description": "Minimum annual salary bucket (USD).",
-				"required": false,
-				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"40k+",
-					"60k+",
-					"80k+",
-					"100k+",
-					"120k+",
-					"140k+",
-					"160k+",
-					"180k+",
-					"200k+"
-				]
-			},
-			{
-				"name": "jobFunction",
-				"description": "Restrict to jobs in this job function, e.g. \"engineering\".",
-				"required": false,
-				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"accounting-auditing",
-					"administrative",
-					"advertising",
-					"analyst",
-					"art-creative",
-					"business-development",
-					"consulting",
-					"customer-service",
-					"design",
-					"distribution",
-					"education",
-					"engineering",
-					"finance",
-					"general-business",
-					"health-care-provider",
-					"human-resources",
-					"information-technology",
-					"legal",
-					"management",
-					"manufacturing",
-					"marketing",
-					"other",
-					"product-management",
-					"production",
-					"project-management",
-					"public-relations",
-					"purchasing",
-					"quality-assurance",
-					"research",
-					"sales",
-					"science",
-					"strategy-planning",
-					"supply-chain",
-					"training",
-					"writing-editing"
-				]
 			},
 			{
 				"name": "cacheMaxAgeHours",
