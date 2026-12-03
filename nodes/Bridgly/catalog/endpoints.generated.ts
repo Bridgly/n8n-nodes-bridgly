@@ -54,7 +54,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_profile_from_url",
 		"platform": "LinkedIn",
 		"title": "Fetch a LinkedIn profile by profile slug",
-		"description": "Get a LinkedIn profile from the slug in its URL, e.g. \"williamhgates\". Returns the name, headline, location, about section, full work history, education, skills, certifications, languages, projects and more. Costs 2 credits per request.",
+		"description": "Get a LinkedIn profile from the slug in its URL, e.g. \"williamhgates\". Returns the name, headline, location, about section, full work history, education, skills, certifications, languages, projects and more. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/get-profile-from-url",
 		"fields": [
@@ -393,7 +393,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_profile_reactions",
 		"platform": "LinkedIn",
 		"title": "List posts a LinkedIn member reacted to",
-		"description": "List the posts a LinkedIn member has liked or reacted to, newest first. Each item includes the reaction type, the post's text and author, and its like, comment and share counts. Page through older reactions with the `cursor` from the previous response's `nextCursor`. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "List the posts a LinkedIn member has liked or reacted to, newest first. Each item includes the reaction type, the post's text and author, and its like, comment and share counts. Page through older reactions with the `cursor` from the previous response's `nextCursor`. Costs 0.5 credits per result returned, with a minimum of 0.5 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/get-profile-reactions",
 		"fields": [
@@ -1139,7 +1139,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_post_reactions",
 		"platform": "LinkedIn",
 		"title": "List the members who reacted to a LinkedIn post",
-		"description": "List the members who reacted to a LinkedIn post, with each person's name, headline, profile link, profile picture and the reaction they chose. Page through the rest with `start`. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "List the members who reacted to a LinkedIn post, with each person's name, headline, profile link, profile picture and the reaction they chose. Page through the rest with `start`. Costs 0.5 credits per result returned, with a minimum of 0.5 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/get-post-reactions",
 		"fields": [
@@ -1433,7 +1433,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_jobs",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn jobs",
-		"description": "Search LinkedIn job listings by keyword, with optional filters for location, hiring company, workplace type, experience level, job type and date posted. Each result includes the job title, company, location, salary when listed and posting date. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn job listings by keyword, with optional filters for location, hiring company, workplace type, experience level, job type and date posted. Each result includes the job title, company, location, salary when listed and posting date. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/search/jobs",
 		"fields": [
@@ -1772,7 +1772,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_post",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit post with its comments",
-		"description": "Get a Reddit post from its URL together with its comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus the comment thread. Costs 1 credit per request.",
+		"description": "Get a Reddit post from its URL together with its comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus the comment thread. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-post",
 		"fields": [
@@ -1820,7 +1820,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_comment",
 		"platform": "Reddit",
 		"title": "Fetch a single Reddit comment with its thread",
-		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and the replies beneath it. Costs 1 credit per request.",
+		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and the replies beneath it. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-comment",
 		"fields": [
@@ -1932,7 +1932,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_subreddit",
 		"platform": "Reddit",
 		"title": "Reddit: Fetch subreddit metadata",
-		"description": "Get the details of a subreddit by name: title, description, subscriber count, creation date, icon and banner, posting settings and the community rules. Costs 1 credit per request.",
+		"description": "Get the details of a subreddit by name: title, description, subscriber count, creation date, icon and banner, posting settings and the community rules. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-subreddit",
 		"fields": [
@@ -1965,7 +1965,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_user",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit user profile",
-		"description": "Get a Reddit user's public profile by username: post and comment karma, account creation date, avatar and whether the account is verified, a moderator or has Reddit Premium. Costs 1 credit per request.",
+		"description": "Get a Reddit user's public profile by username: post and comment karma, account creation date, avatar and whether the account is verified, a moderator or has Reddit Premium. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-user",
 		"fields": [
@@ -2785,7 +2785,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_get_tweet_detail",
 		"platform": "X (Twitter)",
 		"title": "X (Twitter): Fetch a tweet with its reply thread",
-		"description": "Get a tweet by its ID together with the first page of replies beneath it. Returns the text, author, timestamp and like, retweet, reply, quote, bookmark and view counts for the tweet and each reply. Load more replies with `/x/get-tweet-replies`. Costs 1 credit per request.",
+		"description": "Get a tweet by its ID together with the first page of replies beneath it. Returns the text, author, timestamp and like, retweet, reply, quote, bookmark and view counts for the tweet and each reply. Load more replies with `/x/get-tweet-replies`. Costs 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/get-tweet-detail",
 		"fields": [
@@ -3016,7 +3016,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_get_user",
 		"platform": "X (Twitter)",
 		"title": "Fetch an X user profile by handle",
-		"description": "Get an X profile by handle: display name, bio, location, website, avatar and banner, follower, following, tweet and like counts, verification status, pinned tweet and join date. Costs 1 credit per request.",
+		"description": "Get an X profile by handle: display name, bio, location, website, avatar and banner, follower, following, tweet and like counts, verification status, pinned tweet and join date. Costs 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/get-user",
 		"fields": [
@@ -7401,7 +7401,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "meta_ads_search",
 		"platform": "Meta Ads",
 		"title": "Search ads in the Meta Ad Library",
-		"description": "Search ads running on Facebook, Instagram and Meta’s other apps by keyword or advertiser, with filters for country, active status, ad category, media type, platform, language and dates. Each ad includes its text, images, videos, carousel cards, link, call to action, run dates, platforms and advertiser, plus spend, impressions and the paid-for-by disclaimer for ads about social issues, elections or politics. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search ads running on Facebook, Instagram and Meta’s other apps by keyword or advertiser, with filters for country, active status, ad category, media type, platform, language and dates. Each ad includes its text, images, videos, carousel cards, link, call to action, run dates, platforms and advertiser, plus spend, impressions and the paid-for-by disclaimer for ads about social issues, elections or politics. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/meta-ads/search",
 		"fields": [
