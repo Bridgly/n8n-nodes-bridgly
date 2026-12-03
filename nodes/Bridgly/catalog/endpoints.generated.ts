@@ -1850,7 +1850,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_sales_navigator_search_people",
 		"platform": "LinkedIn",
 		"title": "Search people in LinkedIn Sales Navigator",
-		"description": "Search LinkedIn professionals with Sales Navigator lead filters: keyword, current and past companies, company headcount and type, company headquarters, function, current and past job titles, seniority level, tenure, geography, postal code radius, industry, name, profile language, groups, schools, recent job changes and recent LinkedIn activity. Each result includes full current positions with company details and tenure, seniority levels, location, summary and spotlight badges. Up to 100 leads per call, up to the first 2,500 results. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn professionals with Sales Navigator lead filters: keyword, current and past companies, company headcount and type, company headquarters, function, current and past job titles, seniority level, tenure, geography, postal code radius, industry, name, profile language, groups, schools, recent job changes and recent LinkedIn activity. Each result includes full current positions with company details and tenure, seniority levels, location and summary. Up to 100 leads per call, up to the first 2,500 results. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/sales-navigator/search/people",
 		"fields": [
