@@ -3582,7 +3582,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_get_tweet_detail",
 		"platform": "X (Twitter)",
 		"title": "X (Twitter): Fetch a tweet with its reply thread",
-		"description": "Get a tweet by its ID together with the first page of replies beneath it. Returns the text, author, timestamp and like, retweet, reply, quote, bookmark and view counts for the tweet and each reply. Load more replies with `/x/get-tweet-replies`. Costs 0.25 credits per request.",
+		"description": "Get a tweet by its ID together with the first page of replies beneath it. Returns the text, author, timestamp and like, retweet, reply, quote, bookmark and view counts for the tweet and each reply. Load more replies with `/x/get-tweet-replies`. Costs 0.2 credits per request.",
 		"method": "POST",
 		"path": "/x/get-tweet-detail",
 		"fields": [
@@ -3688,7 +3688,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_search",
 		"platform": "X (Twitter)",
 		"title": "Search tweets with X advanced-search operators",
-		"description": "Search tweets with the same operators as X advanced search, such as from:, since:, min_faves: and lang:. Sort by latest or top and get each tweet's text, author, media, links and engagement counts. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
+		"description": "Search tweets with the same operators as X advanced search, such as from:, since:, min_faves: and lang:. Sort by latest or top and get each tweet's text, author, media, links and engagement counts. Costs 0.15 credits per result returned, with a minimum of 0.15 credits per request.",
 		"method": "POST",
 		"path": "/x/search",
 		"fields": [
@@ -3813,7 +3813,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_get_user",
 		"platform": "X (Twitter)",
 		"title": "Fetch an X user profile by handle",
-		"description": "Get an X profile by handle: display name, bio, location, website, avatar and banner, follower, following, tweet and like counts, verification status, pinned tweet and join date. Costs 0.25 credits per request.",
+		"description": "Get an X profile by handle: display name, bio, location, website, avatar and banner, follower, following, tweet and like counts, verification status, pinned tweet and join date. Costs 0.2 credits per request.",
 		"method": "POST",
 		"path": "/x/get-user",
 		"fields": [
@@ -3966,9 +3966,9 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–100). Defaults to 100.",
+				"description": "Number of results to return (1–20). Defaults to 20.",
 				"required": false,
-				"defaultLabel": "100",
+				"defaultLabel": "20",
 				"type": "number",
 				"integer": true
 			},
@@ -4105,9 +4105,9 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–100). Defaults to 100.",
+				"description": "Number of results to return (1–20). Defaults to 20.",
 				"required": false,
-				"defaultLabel": "100",
+				"defaultLabel": "20",
 				"type": "number",
 				"integer": true
 			},
