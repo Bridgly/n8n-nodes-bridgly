@@ -87,7 +87,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_full_profile",
 		"platform": "LinkedIn",
 		"title": "Fetch a full LinkedIn profile with every section",
-		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts, verification status and details, join date, contact info, websites, followed interests, and recommendations received and given. Costs 5 credits per request.",
+		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts, verification status, contact info and websites. Add-ons fetch the rest on request: each job's workplace type, recommendations received and given, the join date and verifications, and followed interests. Costs 5 credits per request, plus 1 credit for each add-on that needed fetching.",
 		"method": "POST",
 		"path": "/linkedin/get-full-profile",
 		"fields": [
@@ -98,6 +98,13 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "addOns",
+				"description": "Extra parts of the profile to fetch, each costing a fifth of the request's price, charged only when it needs fetching. `workplaceTypes` fills in each job's workplace type. `recommendationsReceived` and `recommendationsGiven` fill in the recommendations. `aboutThisProfile` fills in the join date and verifications. `interestCompanies`, `interestGroups`, `interestNewsletters`, `interestSchools` and `interestTopVoices` fill in the matching list of `interests`. E.g. [\"recommendationsReceived\", \"aboutThisProfile\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
 			},
 			{
 				"name": "cacheMaxAgeHours",
