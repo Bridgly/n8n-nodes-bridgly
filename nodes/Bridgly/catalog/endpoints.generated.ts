@@ -9518,6 +9518,153 @@ export const endpoints: CatalogEndpoint[] = [
 		]
 	},
 	{
+		"id": "facebook_get_profile_videos",
+		"platform": "Facebook",
+		"title": "Facebook: Get paginated profile videos",
+		"description": "List the videos on the Videos tab of a Facebook Page or professional profile, newest first, with each video's title, text, video file, thumbnail, duration, date, play count and reactions by type. A personal profile has no Videos tab and returns an empty list. Page through the list with `cursor`. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/facebook/get-profile-videos",
+		"fields": [
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "profile",
+				"description": "The profile or Page: its link, username or numeric ID, e.g. \"https://www.facebook.com/NASA\", \"NASA\" or \"100044561550831\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–6). Defaults to 6.",
+				"required": false,
+				"defaultLabel": "6",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "facebook_get_profile_followers",
+		"platform": "Facebook",
+		"title": "Facebook: Get paginated profile followers",
+		"description": "List the people and Pages that follow a Facebook profile or Page, newest first, with each one's profile link, picture, verified badge and the line Facebook shows under the name. Page through the list with `cursor`. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/facebook/get-profile-followers",
+		"fields": [
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "profile",
+				"description": "The profile or Page: its link, username or numeric ID, e.g. \"https://www.facebook.com/NASA\", \"NASA\" or \"100044561550831\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–8). Defaults to 8.",
+				"required": false,
+				"defaultLabel": "8",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "facebook_get_profile_following",
+		"platform": "Facebook",
+		"title": "Facebook: Get paginated profile following",
+		"description": "List the people and Pages a Facebook profile or Page follows, with each one's profile link, picture, verified badge and the line Facebook shows under the name. Page through the list with `cursor`. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/facebook/get-profile-following",
+		"fields": [
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "profile",
+				"description": "The profile or Page: its link, username or numeric ID, e.g. \"https://www.facebook.com/NASA\", \"NASA\" or \"100044561550831\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–8). Defaults to 8.",
+				"required": false,
+				"defaultLabel": "8",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
 		"id": "facebook_get_profile_about",
 		"platform": "Facebook",
 		"title": "Get a Facebook profile About tab",
@@ -9810,6 +9957,55 @@ export const endpoints: CatalogEndpoint[] = [
 		]
 	},
 	{
+		"id": "facebook_get_post_reactions",
+		"platform": "Facebook",
+		"title": "Facebook: Get paginated post reactions",
+		"description": "List the people and Pages who reacted to a Facebook post, with each one's profile link, picture and reaction. On posts by Pages and public figures Facebook shows only how many people reacted of each kind, which the post endpoint returns, and this endpoint answers 403. Page through the list with `cursor`. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/facebook/get-post-reactions",
+		"fields": [
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "url",
+				"description": "Link to the post, e.g. \"https://www.facebook.com/NASA/posts/pfbid0sWE…\", a group post link, a share link such as \"https://www.facebook.com/share/p/1DnHdkn7c7/\", or a permalink.php or story.php link.",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–10). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
 		"id": "facebook_get_group",
 		"platform": "Facebook",
 		"title": "Get a Facebook group",
@@ -9943,6 +10139,66 @@ export const endpoints: CatalogEndpoint[] = [
 				"description": "Number of results to return (1–8). Defaults to 8.",
 				"required": false,
 				"defaultLabel": "8",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "facebook_get_group_members",
+		"platform": "Facebook",
+		"title": "Facebook: Get paginated group members",
+		"description": "List the members of a Facebook group, newest members first, or its admins and moderators, with each member's profile link, picture, verified badge, bio line, category, follower count, group badges and when they joined. For a private group Facebook shows people outside it only a few members. Page through the list with `cursor`. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/facebook/get-group-members",
+		"fields": [
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "group",
+				"description": "The group: its link, username or numeric ID, e.g. \"https://www.facebook.com/groups/3267540656602272\" or \"3267540656602272\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "section",
+				"description": "Which list to return: \"members\" (everyone, newest members first) or \"admins\" (admins and moderators). Defaults to \"members\".",
+				"required": false,
+				"defaultLabel": "members",
+				"type": "enum",
+				"options": [
+					"members",
+					"admins"
+				]
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–10). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
 				"type": "number",
 				"integer": true
 			},
@@ -10376,7 +10632,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "facebook_search_marketplace",
 		"platform": "Facebook",
 		"title": "Search Facebook Marketplace",
-		"description": "Search Facebook Marketplace listings around a location, optionally within a price range. Each listing includes its title, price, original price, city, photo, seller, date, sold state and delivery options. Page through the results with `cursor`. Costs 1 credit per request.",
+		"description": "Search Facebook Marketplace listings around a location by keyword, category or both, optionally within a price range. Each listing includes its title, price, original price, city, photo, seller, date, sold state and delivery options. Page through the results with `cursor`. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/facebook/search/marketplace",
 		"fields": [
@@ -10390,8 +10646,16 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "query",
-				"description": "What to search for, e.g. \"electric bikes\".",
-				"required": true,
+				"description": "What to search for, e.g. \"road bike\". Leave it out to list every listing in `category`.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "category",
+				"description": "Only list items in this Marketplace category: its name as in a Marketplace category link, or its numeric `categoryId` from a listing, e.g. \"vehicles\", \"electronics\" or \"807311116002614\". Required when `query` is left out.",
+				"required": false,
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
