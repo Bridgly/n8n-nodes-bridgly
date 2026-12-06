@@ -87,9 +87,75 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_full_profile",
 		"platform": "LinkedIn",
 		"title": "Fetch a full LinkedIn profile with every section",
-		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts and the recommendations the member received and gave. Costs 5 credits per request.",
+		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts, verification status and details, join date, contact info, websites, followed interests, and recommendations received and given. Costs 5 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/get-full-profile",
+		"fields": [
+			{
+				"name": "memberIdentity",
+				"description": "The member's public identity — the slug in linkedin.com/in/<memberIdentity> — or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_get_profile_contact_info",
+		"platform": "LinkedIn",
+		"title": "Fetch a LinkedIn profile's contact info",
+		"description": "Get the websites, public email address, phone numbers, X/Twitter handles, instant messengers, address and birthday listed in a LinkedIn member's Contact Info. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-contact-info",
+		"fields": [
+			{
+				"name": "memberIdentity",
+				"description": "The member's public identity — the slug in linkedin.com/in/<memberIdentity> — or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_get_profile_about",
+		"platform": "LinkedIn",
+		"title": "Fetch a LinkedIn member's join date and verifications",
+		"description": "Get the \"About this member\" details for a LinkedIn profile: when the member joined LinkedIn, how recently their contact info and profile photo were updated, and their identity, workplace and education verifications. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-about",
 		"fields": [
 			{
 				"name": "memberIdentity",
