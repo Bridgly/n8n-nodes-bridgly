@@ -190,6 +190,55 @@ export const endpoints: CatalogEndpoint[] = [
 		]
 	},
 	{
+		"id": "linkedin_get_profile_featured",
+		"platform": "LinkedIn",
+		"title": "List the Featured items of a LinkedIn profile",
+		"description": "List the posts, articles, newsletters, external links and media pinned in a LinkedIn member's Featured section, with text, URLs, preview images and post engagement counts. Page on with the `nextStart` from the previous response. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-featured",
+		"fields": [
+			{
+				"name": "start",
+				"description": "Number of results to skip. Defaults to 0.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "publicId",
+				"description": "The member public identity, or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–100). Defaults to 100.",
+				"required": false,
+				"defaultLabel": "100",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
 		"id": "linkedin_get_job",
 		"platform": "LinkedIn",
 		"title": "Fetch a LinkedIn job posting by URL",
