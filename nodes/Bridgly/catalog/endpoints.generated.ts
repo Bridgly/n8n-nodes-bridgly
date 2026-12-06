@@ -87,7 +87,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_full_profile",
 		"platform": "LinkedIn",
 		"title": "Fetch a full LinkedIn profile with every section",
-		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts and the recommendations the member received and gave. Costs 5 credits per request.",
+		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts, verification status, contact info and websites. Add-ons fetch the rest on request: each job's workplace type, Featured items, recommendations received and given, the join date and verifications, and followed interests. Costs 5 credits per request, plus 1 credit for each add-on.",
 		"method": "POST",
 		"path": "/linkedin/get-full-profile",
 		"fields": [
@@ -98,6 +98,128 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "addOns",
+				"description": "Extra parts of the profile to fetch, each costing a fifth of the request's price. `workplaceTypes` fills in each job's workplace type. `featured` fills in the member's Featured section items. `recommendationsReceived` and `recommendationsGiven` fill in the recommendations. `aboutThisProfile` fills in the join date and verifications. `interestCompanies`, `interestGroups`, `interestNewsletters`, `interestSchools` and `interestTopVoices` fill in the matching list of `interests`. E.g. [\"featured\", \"recommendationsReceived\", \"aboutThisProfile\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_get_profile_contact_info",
+		"platform": "LinkedIn",
+		"title": "Fetch a LinkedIn profile's contact info",
+		"description": "Get the websites, public email address, phone numbers, X/Twitter handles, instant messengers, address and birthday listed in a LinkedIn member's Contact Info. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-contact-info",
+		"fields": [
+			{
+				"name": "memberIdentity",
+				"description": "The member's public identity — the slug in linkedin.com/in/<memberIdentity> — or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_get_profile_about",
+		"platform": "LinkedIn",
+		"title": "Fetch a LinkedIn member's join date and verifications",
+		"description": "Get the \"About this member\" details for a LinkedIn profile: when the member joined LinkedIn, how recently their contact info and profile photo were updated, and their identity, workplace and education verifications. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-about",
+		"fields": [
+			{
+				"name": "memberIdentity",
+				"description": "The member's public identity — the slug in linkedin.com/in/<memberIdentity> — or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_get_profile_featured",
+		"platform": "LinkedIn",
+		"title": "List the Featured items of a LinkedIn profile",
+		"description": "List the posts, articles, newsletters, external links and media pinned in a LinkedIn member's Featured section, with text, URLs, preview images and post engagement counts. Page on with the `nextStart` from the previous response. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-featured",
+		"fields": [
+			{
+				"name": "start",
+				"description": "Number of results to skip. Defaults to 0.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "publicId",
+				"description": "The member public identity, or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–100). Defaults to 100.",
+				"required": false,
+				"defaultLabel": "100",
+				"type": "number",
+				"integer": true
 			},
 			{
 				"name": "cacheMaxAgeHours",
@@ -393,7 +515,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_profile_reactions",
 		"platform": "LinkedIn",
 		"title": "List posts a LinkedIn member reacted to",
-		"description": "List the posts a LinkedIn member has liked or reacted to, newest first. Each item includes the reaction type, the post's text and author, and its like, comment and share counts. Page through older reactions with the `cursor` from the previous response's `nextCursor`. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "List the posts a LinkedIn member has liked or reacted to, newest first. Each item includes the reaction type, the post's text and author, and its like, comment and share counts. Page through older reactions with the `cursor` from the previous response's `nextCursor`. Costs 0.5 credits per result returned, with a minimum of 0.5 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/get-profile-reactions",
 		"fields": [
@@ -1139,7 +1261,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_post_reactions",
 		"platform": "LinkedIn",
 		"title": "List the members who reacted to a LinkedIn post",
-		"description": "List the members who reacted to a LinkedIn post, with each person's name, headline, profile link, profile picture and the reaction they chose. Page through the rest with `start`. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "List the members who reacted to a LinkedIn post, with each person's name, headline, profile link, profile picture and the reaction they chose. Page through the rest with `start`. Costs 0.5 credits per result returned, with a minimum of 0.5 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/get-post-reactions",
 		"fields": [
@@ -1461,7 +1583,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_jobs",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn jobs",
-		"description": "Search LinkedIn job listings by keyword, with optional filters for location or geoId, distance, hiring companies, date posted, Easy Apply and under 10 applicants. Each result includes the job title, company, location, salary when listed and posting date. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn job listings by keyword, with optional filters for location or geoId, distance, hiring companies, date posted, Easy Apply and under 10 applicants. Each result includes the job title, company, location, salary when listed and posting date. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/search/jobs",
 		"fields": [
@@ -1850,7 +1972,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_sales_navigator_search_people",
 		"platform": "LinkedIn",
 		"title": "Search people in LinkedIn Sales Navigator",
-		"description": "Search LinkedIn professionals with Sales Navigator lead filters: keyword, current and past companies, company headcount and type, company headquarters, function, current and past job titles, seniority level, tenure, geography, postal code radius, industry, name, profile language, groups, schools, recent job changes and recent LinkedIn activity. Each result includes full current positions with company details and tenure, seniority levels, location and summary. Up to 100 leads per call, up to the first 2,500 results. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn professionals with Sales Navigator lead filters: keyword, current and past companies, company headcount and type, company headquarters, function, current and past job titles, seniority level, tenure, geography, postal code radius, industry, name, profile language, groups, schools, recent job changes and recent LinkedIn activity. Each result includes full current positions with company details and tenure, seniority levels, location and summary. Up to 100 leads per call, up to the first 2,500 results. Costs 3 credits per result returned, with a minimum of 3 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/sales-navigator/search/people",
 		"fields": [
@@ -2136,7 +2258,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_sales_navigator_search_companies",
 		"platform": "LinkedIn",
 		"title": "Search companies in LinkedIn Sales Navigator",
-		"description": "Search LinkedIn companies with Sales Navigator account filters: keyword, annual revenue and currency, company headcount, headcount growth percentage, headquarters region or postal code radius, industry, follower count, department headcount and growth, Fortune rank, active hiring and recent activities (senior leadership changes, funding events). Each result includes name, description, industry, employee count and range, logo and spotlight badges. Up to 100 companies per call. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn companies with Sales Navigator account filters: keyword, annual revenue and currency, company headcount, headcount growth percentage, headquarters region or postal code radius, industry, follower count, department headcount and growth, Fortune rank, active hiring and recent activities (senior leadership changes, funding events). Each result includes name, description, industry, employee count and range, logo and spotlight badges. Up to 100 companies per call. Costs 3 credits per result returned, with a minimum of 3 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/sales-navigator/search/companies",
 		"fields": [
@@ -2569,7 +2691,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_post",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit post with its comments",
-		"description": "Get a Reddit post from its URL together with its comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus the comment thread. Costs 1 credit per request.",
+		"description": "Get a Reddit post from its URL together with its comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus the comment thread. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-post",
 		"fields": [
@@ -2617,7 +2739,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_comment",
 		"platform": "Reddit",
 		"title": "Fetch a single Reddit comment with its thread",
-		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and the replies beneath it. Costs 1 credit per request.",
+		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and the replies beneath it. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-comment",
 		"fields": [
@@ -2729,7 +2851,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_subreddit",
 		"platform": "Reddit",
 		"title": "Reddit: Fetch subreddit metadata",
-		"description": "Get the details of a subreddit by name: title, description, subscriber count, creation date, icon and banner, posting settings and the community rules. Costs 1 credit per request.",
+		"description": "Get the details of a subreddit by name: title, description, subscriber count, creation date, icon and banner, posting settings and the community rules. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-subreddit",
 		"fields": [
@@ -2762,7 +2884,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_user",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit user profile",
-		"description": "Get a Reddit user's public profile by username: post and comment karma, account creation date, avatar and whether the account is verified, a moderator or has Reddit Premium. Costs 1 credit per request.",
+		"description": "Get a Reddit user's public profile by username: post and comment karma, account creation date, avatar and whether the account is verified, a moderator or has Reddit Premium. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-user",
 		"fields": [
@@ -3582,7 +3704,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_get_tweet_detail",
 		"platform": "X (Twitter)",
 		"title": "X (Twitter): Fetch a tweet with its reply thread",
-		"description": "Get a tweet by its ID together with the first page of replies beneath it. Returns the text, author, timestamp and like, retweet, reply, quote, bookmark and view counts for the tweet and each reply. Load more replies with `/x/get-tweet-replies`. Costs 1 credit per request.",
+		"description": "Get a tweet by its ID together with the first page of replies beneath it. Returns the text, author, timestamp and like, retweet, reply, quote, bookmark and view counts for the tweet and each reply. Load more replies with `/x/get-tweet-replies`. Costs 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/get-tweet-detail",
 		"fields": [
@@ -3688,7 +3810,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_search",
 		"platform": "X (Twitter)",
 		"title": "Search tweets with X advanced-search operators",
-		"description": "Search tweets with the same operators as X advanced search, such as from:, since:, min_faves: and lang:. Sort by latest or top and get each tweet's text, author, media, links and engagement counts. Costs 1 credit per request.",
+		"description": "Search tweets with the same operators as X advanced search, such as from:, since:, min_faves: and lang:. Sort by latest or top and get each tweet's text, author, media, links and engagement counts. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/search",
 		"fields": [
@@ -3813,7 +3935,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_get_user",
 		"platform": "X (Twitter)",
 		"title": "Fetch an X user profile by handle",
-		"description": "Get an X profile by handle: display name, bio, location, website, avatar and banner, follower, following, tweet and like counts, verification status, pinned tweet and join date. Costs 1 credit per request.",
+		"description": "Get an X profile by handle: display name, bio, location, website, avatar and banner, follower, following, tweet and like counts, verification status, pinned tweet and join date. Costs 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/get-user",
 		"fields": [
@@ -3966,9 +4088,9 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–100). Defaults to 100.",
+				"description": "Number of results to return (1–20). Defaults to 20.",
 				"required": false,
-				"defaultLabel": "100",
+				"defaultLabel": "20",
 				"type": "number",
 				"integer": true
 			},
@@ -4105,9 +4227,9 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–100). Defaults to 100.",
+				"description": "Number of results to return (1–20). Defaults to 20.",
 				"required": false,
-				"defaultLabel": "100",
+				"defaultLabel": "20",
 				"type": "number",
 				"integer": true
 			},
@@ -7385,6 +7507,294 @@ export const endpoints: CatalogEndpoint[] = [
 		]
 	},
 	{
+		"id": "instagram_user_reposts",
+		"platform": "Instagram",
+		"title": "Instagram: List posts reposted by a profile",
+		"description": "List posts and Reels reposted on a public Instagram profile, including captions, media links, engagement counts, coauthors and original owner details. Continue with nextCursor. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/user-reposts",
+		"fields": [
+			{
+				"name": "username",
+				"description": "Instagram username, or the profile link, e.g. \"instagram\" or \"https://www.instagram.com/instagram/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–10). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_similar_accounts",
+		"platform": "Instagram",
+		"title": "Instagram: Get similar accounts for a profile",
+		"description": "Get the accounts Instagram suggests as similar to a profile, including usernames, full names, profile pictures, verified and private flags and suggestion context. This list is not paginated: one request returns the suggested accounts we could get. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/similar-accounts",
+		"fields": [
+			{
+				"name": "username",
+				"description": "Instagram username, or the profile link, e.g. \"instagram\" or \"https://www.instagram.com/instagram/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_hashtag",
+		"platform": "Instagram",
+		"title": "Instagram: Get hashtag details",
+		"description": "Get metadata for an Instagram hashtag by name or link: hashtag ID, canonical name, URL, total post count, formatted post count, subtitle and whether it is trending. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/hashtag",
+		"fields": [
+			{
+				"name": "hashtag",
+				"description": "Hashtag with or without the #, or its link, e.g. \"sunset\" or \"https://www.instagram.com/explore/tags/sunset/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_search_hashtags",
+		"platform": "Instagram",
+		"title": "Instagram: Search hashtags",
+		"description": "Search Instagram hashtags by keyword, returning each hashtag’s ID, name, URL, post count and summary subtitle. This list is not paginated: one request returns the matching hashtags we could get, which is not always every match. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/search-hashtags",
+		"fields": [
+			{
+				"name": "query",
+				"description": "Keyword or hashtag to search for, with or without the leading #, e.g. \"travel\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_search_locations",
+		"platform": "Instagram",
+		"title": "Instagram: Search locations",
+		"description": "Search Instagram locations by place name, city or landmark, optionally biased by latitude and longitude. Returns location IDs (usable with getLocation and getLocationPosts), names, subtitles, URLs and coordinates. This list is not paginated: one request returns the matching locations we could get, which is not always every match. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/search-locations",
+		"fields": [
+			{
+				"name": "query",
+				"description": "Place name, city, venue or landmark to search for, e.g. \"Eiffel Tower\" or \"Paris\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "latitude",
+				"description": "Optional latitude to bias results toward an area.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": false
+			},
+			{
+				"name": "longitude",
+				"description": "Optional longitude to bias results toward an area.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": false
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_search_music",
+		"platform": "Instagram",
+		"title": "Instagram: Search music tracks",
+		"description": "Search Instagram music tracks by song title, artist name or keyword. Returns audio IDs (usable with getAudio and getAudioReels), titles, artists, durations, cover art, 30-second audio previews, highlight timestamps and trending flags. This list is not paginated: one request returns the matching tracks we could get, which is not always every match. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/search-music",
+		"fields": [
+			{
+				"name": "query",
+				"description": "Song title, artist name or keyword to search Instagram music for, e.g. \"Taylor Swift\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_trending_music",
+		"platform": "Instagram",
+		"title": "Instagram: Get trending music tracks",
+		"description": "Get the trending music tracks Instagram is featuring right now, with audio IDs (usable with getAudio and getAudioReels), titles, artists, durations, Reel counts, cover art, 30-second audio previews and highlight timestamps. This list is not paginated: one request returns the trending tracks we could get. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/trending-music",
+		"fields": [
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "instagram_story",
+		"platform": "Instagram",
+		"title": "Instagram: Get a single story by ID or link",
+		"description": "Get one public Instagram Story by its numeric story ID or story link, including image and video download URLs, media renditions, dimensions, duration, publish and expiration times, owner details and stickers. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/instagram/story",
+		"fields": [
+			{
+				"name": "storyId",
+				"description": "Numeric story ID, or a story link, e.g. \"4042783334026277316\" or \"https://www.instagram.com/stories/natgeo/4042783334026277316/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
 		"id": "tiktok_get_user",
 		"platform": "TikTok",
 		"title": "Fetch a TikTok user by username",
@@ -8198,7 +8608,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "meta_ads_search",
 		"platform": "Meta Ads",
 		"title": "Search ads in the Meta Ad Library",
-		"description": "Search ads running on Facebook, Instagram and Meta’s other apps by keyword or advertiser, with filters for country, active status, ad category, media type, platform, language and dates. Each ad includes its text, images, videos, carousel cards, link, call to action, run dates, platforms and advertiser, plus spend, impressions and the paid-for-by disclaimer for ads about social issues, elections or politics. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search ads running on Facebook, Instagram and Meta’s other apps by keyword or advertiser, with filters for country, active status, ad category, media type, platform, language and dates. Each ad includes its text, images, videos, carousel cards, link, call to action, run dates, platforms and advertiser, plus spend, impressions and the paid-for-by disclaimer for ads about social issues, elections or politics. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/meta-ads/search",
 		"fields": [
