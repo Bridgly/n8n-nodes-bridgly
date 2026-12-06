@@ -87,7 +87,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_full_profile",
 		"platform": "LinkedIn",
 		"title": "Fetch a full LinkedIn profile with every section",
-		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts and the recommendations the member received and gave. Costs 5 credits per request.",
+		"description": "Get a whole LinkedIn profile from the slug in its URL, e.g. \"reidhoffman\": everything /linkedin/get-profile-from-url returns, with the rest of the experience, education, skills, certifications, volunteering, publications and honors filled in, plus follower and connection counts, verification status, contact info and websites. Add-ons fetch the rest on request: each job's workplace type, Featured items, recommendations received and given, the join date and verifications, and followed interests. Costs 5 credits per request, plus 1 credit for each add-on.",
 		"method": "POST",
 		"path": "/linkedin/get-full-profile",
 		"fields": [
@@ -98,6 +98,128 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "addOns",
+				"description": "Extra parts of the profile to fetch, each costing a fifth of the request's price. `workplaceTypes` fills in each job's workplace type. `featured` fills in the member's Featured section items. `recommendationsReceived` and `recommendationsGiven` fill in the recommendations. `aboutThisProfile` fills in the join date and verifications. `interestCompanies`, `interestGroups`, `interestNewsletters`, `interestSchools` and `interestTopVoices` fill in the matching list of `interests`. E.g. [\"featured\", \"recommendationsReceived\", \"aboutThisProfile\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_get_profile_contact_info",
+		"platform": "LinkedIn",
+		"title": "Fetch a LinkedIn profile's contact info",
+		"description": "Get the websites, public email address, phone numbers, X/Twitter handles, instant messengers, address and birthday listed in a LinkedIn member's Contact Info. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-contact-info",
+		"fields": [
+			{
+				"name": "memberIdentity",
+				"description": "The member's public identity — the slug in linkedin.com/in/<memberIdentity> — or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_get_profile_about",
+		"platform": "LinkedIn",
+		"title": "Fetch a LinkedIn member's join date and verifications",
+		"description": "Get the \"About this member\" details for a LinkedIn profile: when the member joined LinkedIn, how recently their contact info and profile photo were updated, and their identity, workplace and education verifications. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-about",
+		"fields": [
+			{
+				"name": "memberIdentity",
+				"description": "The member's public identity — the slug in linkedin.com/in/<memberIdentity> — or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_get_profile_featured",
+		"platform": "LinkedIn",
+		"title": "List the Featured items of a LinkedIn profile",
+		"description": "List the posts, articles, newsletters, external links and media pinned in a LinkedIn member's Featured section, with text, URLs, preview images and post engagement counts. Page on with the `nextStart` from the previous response. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/get-profile-featured",
+		"fields": [
+			{
+				"name": "start",
+				"description": "Number of results to skip. Defaults to 0.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "publicId",
+				"description": "The member public identity, or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–100). Defaults to 100.",
+				"required": false,
+				"defaultLabel": "100",
+				"type": "number",
+				"integer": true
 			},
 			{
 				"name": "cacheMaxAgeHours",
@@ -393,7 +515,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_profile_reactions",
 		"platform": "LinkedIn",
 		"title": "List posts a LinkedIn member reacted to",
-		"description": "List the posts a LinkedIn member has liked or reacted to, newest first. Each item includes the reaction type, the post's text and author, and its like, comment and share counts. Page through older reactions with the `cursor` from the previous response's `nextCursor`. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "List the posts a LinkedIn member has liked or reacted to, newest first. Each item includes the reaction type, the post's text and author, and its like, comment and share counts. Page through older reactions with the `cursor` from the previous response's `nextCursor`. Costs 0.5 credits per result returned, with a minimum of 0.5 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/get-profile-reactions",
 		"fields": [
@@ -1139,7 +1261,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_post_reactions",
 		"platform": "LinkedIn",
 		"title": "List the members who reacted to a LinkedIn post",
-		"description": "List the members who reacted to a LinkedIn post, with each person's name, headline, profile link, profile picture and the reaction they chose. Page through the rest with `start`. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "List the members who reacted to a LinkedIn post, with each person's name, headline, profile link, profile picture and the reaction they chose. Page through the rest with `start`. Costs 0.5 credits per result returned, with a minimum of 0.5 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/get-post-reactions",
 		"fields": [
@@ -1237,7 +1359,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_companies",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn companies",
-		"description": "Find LinkedIn companies by keyword. Each result includes the company name, industry, location, follower count, description, logo and page link. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Find LinkedIn companies by keyword and/or filters (headquarters location IDs, industry IDs, headcount sizes and active hiring). Each result includes the company name, industry, location, follower count, description, logo and page link. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/search/companies",
 		"fields": [
@@ -1251,11 +1373,39 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "keyword",
-				"description": "Keyword(s) to search LinkedIn for, e.g. \"openai\", \"software engineer\", \"fintech\".",
-				"required": true,
+				"description": "Keyword(s) to search LinkedIn companies for, e.g. \"fintech\", \"software\". Optional when at least one filter is provided.",
+				"required": false,
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "locationIds",
+				"description": "Only return companies with a location in these geo IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"region\"`, e.g. [\"102277331\"]).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "industries",
+				"description": "Filter by industry, e.g. [\"software-development\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companySizes",
+				"description": "Filter by company headcount brackets, e.g. [\"51-200\", \"201-500\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "hasJobs",
+				"description": "When true, only return companies actively hiring on LinkedIn.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
 			},
 			{
 				"name": "count",
@@ -1433,13 +1583,13 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_jobs",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn jobs",
-		"description": "Search LinkedIn job listings by keyword, with optional filters for location, hiring company, workplace type, experience level, job type and date posted. Each result includes the job title, company, location, salary when listed and posting date. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn job listings by keyword, with optional filters for location or geoId, distance, hiring companies, date posted, Easy Apply and under 10 applicants. Each result includes the job title, company, location, salary when listed and posting date. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/linkedin/search/jobs",
 		"fields": [
 			{
 				"name": "start",
-				"description": "Number of results to skip. Defaults to 0.",
+				"description": "Number of results to skip (0–999). Defaults to 0. LinkedIn serves at most the first 1,000 job listings per search.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "number",
@@ -1463,7 +1613,23 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "location",
-				"description": "Geographic location to filter jobs by, e.g. \"San Francisco Bay Area\", \"India\", \"Remote\". Defaults to \"United States\".",
+				"description": "Geographic location name to filter jobs by, e.g. \"San Francisco Bay Area\", \"India\", \"Remote\". Defaults to \"United States\" when neither `location` nor `geoId` is set.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "geoId",
+				"description": "Exact LinkedIn numeric geo ID to filter jobs by (from `/linkedin/sales-navigator/search/filters` with `type: \"region\"`, e.g. \"102277331\" for San Francisco). Prefer this over `location` for unambiguous matching.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "distance",
+				"description": "Maximum distance in miles from the chosen location (5, 10, 25, 50 or 100).",
 				"required": false,
 				"defaultLabel": null,
 				"type": "string",
@@ -1478,47 +1644,11 @@ export const endpoints: CatalogEndpoint[] = [
 				"input": "text"
 			},
 			{
-				"name": "workplaceType",
-				"description": "Restrict to jobs with this workplace arrangement.",
+				"name": "companyIds",
+				"description": "Only return jobs posted by these companies, given as numeric LinkedIn company IDs, e.g. [\"1441\", \"2135371\"].",
 				"required": false,
 				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"on-site",
-					"remote",
-					"hybrid"
-				]
-			},
-			{
-				"name": "experienceLevel",
-				"description": "Restrict to jobs at this seniority level.",
-				"required": false,
-				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"internship",
-					"entry-level",
-					"associate",
-					"mid-senior",
-					"director",
-					"executive"
-				]
-			},
-			{
-				"name": "jobType",
-				"description": "Restrict to jobs with this employment type.",
-				"required": false,
-				"defaultLabel": null,
-				"type": "enum",
-				"options": [
-					"full-time",
-					"part-time",
-					"contract",
-					"temporary",
-					"internship",
-					"volunteer",
-					"other"
-				]
+				"type": "stringArray"
 			},
 			{
 				"name": "datePosted",
@@ -1531,6 +1661,20 @@ export const endpoints: CatalogEndpoint[] = [
 					"past-week",
 					"past-month"
 				]
+			},
+			{
+				"name": "easyApply",
+				"description": "When true, only return jobs with LinkedIn Easy Apply enabled.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "underTenApplicants",
+				"description": "When true, only return jobs with fewer than 10 applicants.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
 			},
 			{
 				"name": "cacheMaxAgeHours",
@@ -1553,7 +1697,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_posts",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn posts",
-		"description": "Search LinkedIn posts by keyword, sorted by relevance or newest first and optionally limited to a recent time window. Each result includes the post text, author, link and reaction, comment and share counts. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search LinkedIn posts by keyword, sorted by relevance or newest first and optionally filtered by date window, content type, publishing or mentioned companies, author company, author industry and author job title. Each result includes the post text, author, link and reaction, comment and share counts. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/search/posts",
 		"fields": [
@@ -1603,6 +1747,55 @@ export const endpoints: CatalogEndpoint[] = [
 					"past-week",
 					"past-month"
 				]
+			},
+			{
+				"name": "contentType",
+				"description": "Restrict to posts containing this media or content type.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"videos",
+					"photos",
+					"documents",
+					"jobs"
+				]
+			},
+			{
+				"name": "fromOrganizationIds",
+				"description": "Only return posts published by these company pages, given as numeric LinkedIn company IDs, e.g. [\"2135371\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "mentionsOrganizationIds",
+				"description": "Only return posts mentioning these companies, given as numeric LinkedIn company IDs, e.g. [\"2135371\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "authorCompanyIds",
+				"description": "Only return posts written by employees of these companies, given as numeric LinkedIn company IDs, e.g. [\"2135371\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "authorIndustries",
+				"description": "Only return posts written by authors in these industries, e.g. [\"software-development\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "authorJobTitle",
+				"description": "Only return posts written by authors with this job title, e.g. \"CEO\" or \"Software Engineer\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
 			},
 			{
 				"name": "cacheMaxAgeHours",
@@ -1723,7 +1916,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_search_services",
 		"platform": "LinkedIn",
 		"title": "Search LinkedIn services",
-		"description": "Find professionals offering services on LinkedIn by keyword. Each result includes the provider's name, headline, location, the services they offer and their service page link. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Find professionals offering services on LinkedIn by keyword and optional location IDs. Each result includes the provider's name, headline, location, the services they offer and their service page link. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/search/services",
 		"fields": [
@@ -1752,6 +1945,732 @@ export const endpoints: CatalogEndpoint[] = [
 				"integer": true
 			},
 			{
+				"name": "locationIds",
+				"description": "Filter service providers by location geo IDs (from `/linkedin/sales-navigator/search/filters` with `type: \"region\"`, e.g. [\"102277331\"]).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_sales_navigator_search_people",
+		"platform": "LinkedIn",
+		"title": "Search people in LinkedIn Sales Navigator",
+		"description": "Search LinkedIn professionals with Sales Navigator lead filters: keyword, current and past companies, company headcount and type, company headquarters, function, current and past job titles, seniority level, tenure, geography, postal code radius, industry, name, profile language, groups, schools, recent job changes and recent LinkedIn activity. Each result includes full current positions with company details and tenure, seniority levels, location and summary. Up to 100 leads per call, up to the first 2,500 results. Costs 3 credits per result returned, with a minimum of 3 credits per request.",
+		"method": "POST",
+		"path": "/linkedin/sales-navigator/search/people",
+		"fields": [
+			{
+				"name": "keyword",
+				"description": "Free-text keyword or boolean query across profiles, e.g. \"software engineer\" or \"CTO AND fintech\". Optional when at least one filter is provided.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "currentCompanies",
+				"description": "Include leads currently at these companies — accepts numeric company IDs (e.g. \"2135371\" from the Sales Navigator company typeahead), organization URNs, or company names (e.g. \"Stripe\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCurrentCompanies",
+				"description": "Exclude leads currently at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "pastCompanies",
+				"description": "Include leads who previously worked at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedPastCompanies",
+				"description": "Exclude leads who previously worked at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyHeadcounts",
+				"description": "Filter by current employer headcount brackets.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyTypes",
+				"description": "Filter by current employer ownership/organization type.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyHeadquartersIds",
+				"description": "Include leads whose current company is headquartered in these geo IDs (from the filter autocomplete endpoint with `type: \"region\"`, e.g. \"102277331\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCompanyHeadquartersIds",
+				"description": "Exclude leads whose current company is headquartered in these geo IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "functions",
+				"description": "Include leads in these job functions / departments.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedFunctions",
+				"description": "Exclude leads in these job functions / departments.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "currentTitles",
+				"description": "Include leads with these current job titles — accepts title text (e.g. \"Software Engineer\", \"VP of Sales\") or numeric title IDs from the filter autocomplete endpoint (`type: \"title\"`).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCurrentTitles",
+				"description": "Exclude leads with these current job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "pastTitles",
+				"description": "Include leads who previously held these job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedPastTitles",
+				"description": "Exclude leads who previously held these job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "seniorityLevels",
+				"description": "Include leads at these seniority levels.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedSeniorityLevels",
+				"description": "Exclude leads at these seniority levels.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsAtCurrentCompany",
+				"description": "Filter by tenure at current company.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsInCurrentPosition",
+				"description": "Filter by tenure in current role.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsOfExperience",
+				"description": "Filter by total years of professional experience.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "regionIds",
+				"description": "Include leads located in these geo IDs (from the filter autocomplete endpoint with `type: \"region\"`, e.g. \"102277331\" for San Francisco).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedRegionIds",
+				"description": "Exclude leads located in these geo IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "postalCode",
+				"description": "Filter leads within a mile radius of a postal code.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "location",
+						"description": "Postal code text (e.g. \"94105\") or a postal-code geo ID from the filter autocomplete endpoint with `type: \"postal_code\"` (e.g. \"102658434\").",
+						"required": true,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "radiusMiles",
+						"description": "Search radius in miles around the postal code: 1, 5, 10, 25, 35, 50, 75 or 100. Defaults to 5.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					}
+				]
+			},
+			{
+				"name": "industries",
+				"description": "Include leads in these industries, e.g. [\"software-development\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedIndustries",
+				"description": "Exclude leads in these industries.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "firstName",
+				"description": "Filter leads by first name, e.g. \"John\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "lastName",
+				"description": "Filter leads by last name, e.g. \"Smith\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "profileLanguages",
+				"description": "Filter by LinkedIn profile language.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "schoolIds",
+				"description": "Include leads who attended these school IDs (from the filter autocomplete endpoint with `type: \"school\"` or `/linkedin/search/schools`, e.g. \"1792\" for Stanford University).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedSchoolIds",
+				"description": "Exclude leads who attended these school IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "changedJobsRecently",
+				"description": "When true, only return leads who changed jobs in the last 90 days.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "postedOnLinkedInRecently",
+				"description": "When true, only return leads who posted on LinkedIn in the last 30 days.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "start",
+				"description": "Number of results to skip (0–2499). Defaults to 0. Sales Navigator serves at most the first 2,500 leads per search.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–100). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_sales_navigator_search_companies",
+		"platform": "LinkedIn",
+		"title": "Search companies in LinkedIn Sales Navigator",
+		"description": "Search LinkedIn companies with Sales Navigator account filters: keyword, annual revenue and currency, company headcount, headcount growth percentage, headquarters region or postal code radius, industry, follower count, department headcount and growth, Fortune rank, active hiring and recent activities (senior leadership changes, funding events). Each result includes name, description, industry, employee count and range, logo and spotlight badges. Up to 100 companies per call. Costs 3 credits per result returned, with a minimum of 3 credits per request.",
+		"method": "POST",
+		"path": "/linkedin/sales-navigator/search/companies",
+		"fields": [
+			{
+				"name": "keyword",
+				"description": "Free-text keyword or boolean query across company profiles, e.g. \"fintech\" or \"AI AND payments\". Optional when at least one filter is provided.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "annualRevenue",
+				"description": "Filter companies by annual revenue (in millions) and currency (defaults to USD).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "min",
+						"description": "Minimum annual revenue in millions, e.g. 10 for 10M.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": false
+					},
+					{
+						"name": "max",
+						"description": "Maximum annual revenue in millions, e.g. 100 for 100M.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": false
+					},
+					{
+						"name": "currency",
+						"description": "Three-letter currency code for annual revenue. Defaults to \"USD\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"USD",
+							"AED",
+							"AUD",
+							"BRL",
+							"CAD",
+							"CNY",
+							"DKK",
+							"EUR",
+							"GBP",
+							"HKD",
+							"IDR",
+							"ILS",
+							"INR",
+							"JPY",
+							"NOK",
+							"NZD",
+							"RUB",
+							"SEK",
+							"SGD",
+							"THB",
+							"TRY",
+							"TWD"
+						]
+					}
+				]
+			},
+			{
+				"name": "companyHeadcounts",
+				"description": "Filter by company employee headcount brackets.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "headcountGrowthPercent",
+				"description": "Filter by overall company headcount growth percentage over the past year.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "min",
+						"description": "Minimum growth percentage (inclusive), e.g. 10 or -20.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "max",
+						"description": "Maximum growth percentage (inclusive), e.g. 50.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					}
+				]
+			},
+			{
+				"name": "regionIds",
+				"description": "Include companies headquartered in these geo IDs (from the filter autocomplete endpoint with `type: \"region\"`, e.g. \"102277331\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedRegionIds",
+				"description": "Exclude companies headquartered in these geo IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "postalCode",
+				"description": "Filter companies headquartered within a mile radius of a postal code.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "location",
+						"description": "Postal code text (e.g. \"94105\") or a postal-code geo ID from the filter autocomplete endpoint with `type: \"postal_code\"` (e.g. \"102658434\").",
+						"required": true,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "radiusMiles",
+						"description": "Search radius in miles around the postal code: 1, 5, 10, 25, 35, 50, 75 or 100. Defaults to 5.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					}
+				]
+			},
+			{
+				"name": "industries",
+				"description": "Include companies in these industries, e.g. [\"software-development\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedIndustries",
+				"description": "Exclude companies in these industries.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "followerCounts",
+				"description": "Filter by LinkedIn follower count brackets.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "departmentHeadcount",
+				"description": "Filter companies by employee headcount in a specific department.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "department",
+						"description": "Department / job function.",
+						"required": true,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"accounting",
+							"administrative",
+							"arts-and-design",
+							"business-development",
+							"community-and-social-services",
+							"consulting",
+							"education",
+							"engineering",
+							"entrepreneurship",
+							"finance",
+							"healthcare-services",
+							"human-resources",
+							"information-technology",
+							"legal",
+							"marketing",
+							"media-and-communication",
+							"military-and-protective-services",
+							"operations",
+							"product-management",
+							"program-and-project-management",
+							"purchasing",
+							"quality-assurance",
+							"real-estate",
+							"research",
+							"sales",
+							"customer-success-and-support"
+						]
+					},
+					{
+						"name": "min",
+						"description": "Minimum headcount in this department.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "max",
+						"description": "Maximum headcount in this department.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					}
+				]
+			},
+			{
+				"name": "departmentHeadcountGrowthPercent",
+				"description": "Filter companies by percentage headcount growth in a specific department.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "min",
+						"description": "Minimum growth percentage (inclusive), e.g. 10 or -20.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "max",
+						"description": "Maximum growth percentage (inclusive), e.g. 50.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "department",
+						"description": "Department / job function.",
+						"required": true,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"accounting",
+							"administrative",
+							"arts-and-design",
+							"business-development",
+							"community-and-social-services",
+							"consulting",
+							"education",
+							"engineering",
+							"entrepreneurship",
+							"finance",
+							"healthcare-services",
+							"human-resources",
+							"information-technology",
+							"legal",
+							"marketing",
+							"media-and-communication",
+							"military-and-protective-services",
+							"operations",
+							"product-management",
+							"program-and-project-management",
+							"purchasing",
+							"quality-assurance",
+							"real-estate",
+							"research",
+							"sales",
+							"customer-success-and-support"
+						]
+					}
+				]
+			},
+			{
+				"name": "fortuneRanks",
+				"description": "Filter by Fortune 500 ranking bracket.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "hiringOnLinkedIn",
+				"description": "When true, only return companies actively hiring on LinkedIn.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "recentActivities",
+				"description": "Filter by recent company signals: senior leadership changes in the last 3 months or funding events in the past 12 months.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "start",
+				"description": "Number of results to skip (0–1599). Defaults to 0.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–100). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_sales_navigator_typeahead_companies",
+		"platform": "LinkedIn",
+		"title": "Autocomplete companies in LinkedIn Sales Navigator",
+		"description": "Look up companies through the Sales Navigator company dropdown typeahead. Returns lightweight company matches with numeric company ID, name, industry, employee count range, headquarters address and logo. This list is not paginated: one request returns up to 25 matches, best match first. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/sales-navigator/typeahead/companies",
+		"fields": [
+			{
+				"name": "query",
+				"description": "Company name or prefix to look up in the Sales Navigator company dropdown typeahead, e.g. \"Stripe\" or \"OpenAI\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–25). Defaults to 25.",
+				"required": false,
+				"defaultLabel": "25",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "linkedin_sales_navigator_search_filters",
+		"platform": "LinkedIn",
+		"title": "Autocomplete LinkedIn search filter IDs",
+		"description": "Resolve a location (region or postal code), industry, school or job title name into the numeric LinkedIn IDs accepted by Sales Navigator and LinkedIn search filters. This list is not paginated: one request returns up to 25 matches, best match first. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/linkedin/sales-navigator/search/filters",
+		"fields": [
+			{
+				"name": "type",
+				"description": "Filter category to autocomplete: \"region\" (cities, states, countries), \"postal_code\" (ZIP/postal locations), \"school\" or \"title\" (job titles).",
+				"required": true,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"region",
+					"postal_code",
+					"school",
+					"title"
+				]
+			},
+			{
+				"name": "query",
+				"description": "Search text to match filter values against, e.g. \"San Francisco\", \"94105\", \"Stanford\" or \"Product Manager\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–25). Defaults to 25.",
+				"required": false,
+				"defaultLabel": "25",
+				"type": "number",
+				"integer": true
+			},
+			{
 				"name": "cacheMaxAgeHours",
 				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
 				"required": false,
@@ -1772,7 +2691,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_post",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit post with its comments",
-		"description": "Get a Reddit post from its URL together with its comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus the comment thread. Costs 1 credit per request.",
+		"description": "Get a Reddit post from its URL together with its comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus the comment thread. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-post",
 		"fields": [
@@ -1820,7 +2739,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_comment",
 		"platform": "Reddit",
 		"title": "Fetch a single Reddit comment with its thread",
-		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and the replies beneath it. Costs 1 credit per request.",
+		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and the replies beneath it. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-comment",
 		"fields": [
@@ -1932,7 +2851,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_subreddit",
 		"platform": "Reddit",
 		"title": "Reddit: Fetch subreddit metadata",
-		"description": "Get the details of a subreddit by name: title, description, subscriber count, creation date, icon and banner, posting settings and the community rules. Costs 1 credit per request.",
+		"description": "Get the details of a subreddit by name: title, description, subscriber count, creation date, icon and banner, posting settings and the community rules. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-subreddit",
 		"fields": [
@@ -1965,7 +2884,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_user",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit user profile",
-		"description": "Get a Reddit user's public profile by username: post and comment karma, account creation date, avatar and whether the account is verified, a moderator or has Reddit Premium. Costs 1 credit per request.",
+		"description": "Get a Reddit user's public profile by username: post and comment karma, account creation date, avatar and whether the account is verified, a moderator or has Reddit Premium. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-user",
 		"fields": [
@@ -2785,7 +3704,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_get_tweet_detail",
 		"platform": "X (Twitter)",
 		"title": "X (Twitter): Fetch a tweet with its reply thread",
-		"description": "Get a tweet by its ID together with the first page of replies beneath it. Returns the text, author, timestamp and like, retweet, reply, quote, bookmark and view counts for the tweet and each reply. Load more replies with `/x/get-tweet-replies`. Costs 1 credit per request.",
+		"description": "Get a tweet by its ID together with the first page of replies beneath it. Returns the text, author, timestamp and like, retweet, reply, quote, bookmark and view counts for the tweet and each reply. Load more replies with `/x/get-tweet-replies`. Costs 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/get-tweet-detail",
 		"fields": [
@@ -2891,7 +3810,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_search",
 		"platform": "X (Twitter)",
 		"title": "Search tweets with X advanced-search operators",
-		"description": "Search tweets with the same operators as X advanced search, such as from:, since:, min_faves: and lang:. Sort by latest or top and get each tweet's text, author, media, links and engagement counts. Costs 1 credit per request.",
+		"description": "Search tweets with the same operators as X advanced search, such as from:, since:, min_faves: and lang:. Sort by latest or top and get each tweet's text, author, media, links and engagement counts. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/search",
 		"fields": [
@@ -3016,7 +3935,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_get_user",
 		"platform": "X (Twitter)",
 		"title": "Fetch an X user profile by handle",
-		"description": "Get an X profile by handle: display name, bio, location, website, avatar and banner, follower, following, tweet and like counts, verification status, pinned tweet and join date. Costs 1 credit per request.",
+		"description": "Get an X profile by handle: display name, bio, location, website, avatar and banner, follower, following, tweet and like counts, verification status, pinned tweet and join date. Costs 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/get-user",
 		"fields": [
@@ -3169,9 +4088,9 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–100). Defaults to 100.",
+				"description": "Number of results to return (1–20). Defaults to 20.",
 				"required": false,
-				"defaultLabel": "100",
+				"defaultLabel": "20",
 				"type": "number",
 				"integer": true
 			},
@@ -3308,9 +4227,9 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–100). Defaults to 100.",
+				"description": "Number of results to return (1–20). Defaults to 20.",
 				"required": false,
-				"defaultLabel": "100",
+				"defaultLabel": "20",
 				"type": "number",
 				"integer": true
 			},
@@ -7689,7 +8608,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "meta_ads_search",
 		"platform": "Meta Ads",
 		"title": "Search ads in the Meta Ad Library",
-		"description": "Search ads running on Facebook, Instagram and Meta’s other apps by keyword or advertiser, with filters for country, active status, ad category, media type, platform, language and dates. Each ad includes its text, images, videos, carousel cards, link, call to action, run dates, platforms and advertiser, plus spend, impressions and the paid-for-by disclaimer for ads about social issues, elections or politics. Costs 1 credit per result returned, with a minimum of 1 credit per request.",
+		"description": "Search ads running on Facebook, Instagram and Meta’s other apps by keyword or advertiser, with filters for country, active status, ad category, media type, platform, language and dates. Each ad includes its text, images, videos, carousel cards, link, call to action, run dates, platforms and advertiser, plus spend, impressions and the paid-for-by disclaimer for ads about social issues, elections or politics. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/meta-ads/search",
 		"fields": [
