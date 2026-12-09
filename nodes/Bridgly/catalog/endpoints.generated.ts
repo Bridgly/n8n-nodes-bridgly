@@ -10234,6 +10234,39 @@ export const endpoints: CatalogEndpoint[] = [
 		]
 	},
 	{
+		"id": "facebook_get_video",
+		"platform": "Facebook",
+		"title": "Get a Facebook video or reel from its link",
+		"description": "Get one Facebook video or reel from its link: text, author, date, duration, video file, thumbnail, reaction, comment and share counts, and the audio it uses. Facebook does not show a view count on a video, so play counts come only from the profile videos and profile reels lists. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/facebook/get-video",
+		"fields": [
+			{
+				"name": "url",
+				"description": "Link to the video or reel, e.g. \"https://www.facebook.com/reel/1196498732708107\", a /videos/ or /watch/?v= link, a share link such as \"https://www.facebook.com/share/r/1AbCdEfGhJ/\", or the numeric video ID.",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
 		"id": "facebook_get_post_comments",
 		"platform": "Facebook",
 		"title": "Facebook: Get paginated post comments",
