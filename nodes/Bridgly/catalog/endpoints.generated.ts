@@ -412,7 +412,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "start",
-				"description": "Number of results to skip. Defaults to 0.",
+				"description": "Number of top-level comments to skip (those with a null `parentCommentId`). Defaults to 0.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "number",
@@ -428,7 +428,7 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–100). Defaults to 10.",
+				"description": "Number of top-level comments to return (1–100), each followed by the replies LinkedIn shows beneath it. Defaults to 10.",
 				"required": false,
 				"defaultLabel": "10",
 				"type": "number",
@@ -564,18 +564,10 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_profile_experience",
 		"platform": "LinkedIn",
 		"title": "List the work experience of a LinkedIn profile",
-		"description": "List every position on a LinkedIn member's profile, including roles the full profile leaves out. Each position includes the title, company with its link and logo, employment type, location, dates and description. `count` sets how many companies come back, each with every position held there; page on with the `nextStart` from the previous response. Costs 1 credit per request.",
+		"description": "List every position on a LinkedIn member's profile, including roles the full profile leaves out. Each position includes the title, company with its link and logo, employment type, location, dates and description. Every position comes back in one call. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/get-profile-experience",
 		"fields": [
-			{
-				"name": "start",
-				"description": "Number of results to skip. Defaults to 0.",
-				"required": false,
-				"defaultLabel": null,
-				"type": "number",
-				"integer": true
-			},
 			{
 				"name": "publicId",
 				"description": "The member public identity, or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
@@ -583,14 +575,6 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
-			},
-			{
-				"name": "count",
-				"description": "Number of companies to return (1–100), each with every position held there. Defaults to 100.",
-				"required": false,
-				"defaultLabel": "100",
-				"type": "number",
-				"integer": true
 			},
 			{
 				"name": "cacheMaxAgeHours",
