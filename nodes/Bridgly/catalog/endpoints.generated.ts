@@ -2675,7 +2675,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_post",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit post with its comments",
-		"description": "Get a Reddit post from its URL together with its comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus the comment thread. Costs 0.5 credits per request.",
+		"description": "Get a Reddit post from its URL together with its first comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus up to 50 comments from the top of the thread, replies included, nested under the comments they answer. To read every comment, use `/reddit/list-post-comments`. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-post",
 		"fields": [
@@ -2723,7 +2723,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_comment",
 		"platform": "Reddit",
 		"title": "Fetch a single Reddit comment with its thread",
-		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and the replies beneath it. Costs 0.5 credits per request.",
+		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and up to 50 of the replies beneath it, nested under the comments they answer. To list every reply, use `/reddit/list-comment-replies`. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-comment",
 		"fields": [
@@ -2771,13 +2771,13 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_list_post_comments",
 		"platform": "Reddit",
 		"title": "List the comments on a Reddit post",
-		"description": "List the top-level comments on a Reddit post, in any of the sort orders Reddit offers, each with its text, author, score, awards and the first replies beneath it. Page through all of them with `cursor`; list every reply beneath a comment with `/reddit/list-comment-replies`. Costs 1 credit per request.",
+		"description": "List every comment on a Reddit post, in any of the sort orders Reddit offers, the way the post page loads them. A page holds top-level comments, each with its text, author, score, awards and the first replies beneath it. A comment with replies left out has a `moreRepliesCursor`: send it as `cursor` to load more of its replies, just like clicking \"more replies\". Send `nextCursor` as `cursor` for the next page, and keep going until it is null. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/reddit/list-post-comments",
 		"fields": [
 			{
 				"name": "cursor",
-				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"description": "The previous response's `nextCursor` for the next page, or a comment's `moreRepliesCursor` to load more of that comment's replies. Omit it for the first page of top-level comments.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "string",
@@ -2808,9 +2808,9 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–25). Defaults to 25.",
+				"description": "Number of results to return (1–50). Defaults to 50.",
 				"required": false,
-				"defaultLabel": "25",
+				"defaultLabel": "50",
 				"type": "number",
 				"integer": true
 			},
@@ -2835,7 +2835,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_list_comment_replies",
 		"platform": "Reddit",
 		"title": "List every reply beneath a Reddit comment",
-		"description": "List every reply beneath a Reddit comment, at any depth, including the ones Reddit hides behind \"more replies\", each with its text, author, score, depth and the comment it answers. Page through them with `cursor`. Costs 1 credit per request.",
+		"description": "List every reply beneath a Reddit comment, at any depth, including the ones Reddit hides behind \"more replies\", as one flat list. Each reply has its text, author, score, depth below the comment and the `parentId` of the comment it answers, so you can rebuild the tree. Send `nextCursor` as `cursor` for the next page and keep going until it is null; a page can hold fewer replies than `count` before the end, because Reddit loads replies in small batches. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/reddit/list-comment-replies",
 		"fields": [
@@ -2872,9 +2872,9 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–10). Defaults to 10.",
+				"description": "Number of results to return (1–50). Defaults to 50.",
 				"required": false,
-				"defaultLabel": "10",
+				"defaultLabel": "50",
 				"type": "number",
 				"integer": true
 			},
