@@ -7166,6 +7166,17 @@ export const endpoints: CatalogEndpoint[] = [
 				"input": "text"
 			},
 			{
+				"name": "sort",
+				"description": "Comment order: \"top\" (Instagram's ranking) or \"newest\" first. Defaults to \"top\".",
+				"required": false,
+				"defaultLabel": "top",
+				"type": "enum",
+				"options": [
+					"top",
+					"newest"
+				]
+			},
+			{
 				"name": "cacheMaxAgeHours",
 				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
 				"required": false,
