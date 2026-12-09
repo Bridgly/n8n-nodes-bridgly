@@ -2771,7 +2771,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_list_post_comments",
 		"platform": "Reddit",
 		"title": "List the comments on a Reddit post",
-		"description": "List the top-level comments on a Reddit post, in any of the sort orders Reddit offers, each with its text, author, score, awards and the first replies beneath it. Page through all of them with `cursor`; load the rest of a comment's replies with `/reddit/get-comment`. Costs 1 credit per request.",
+		"description": "List the top-level comments on a Reddit post, in any of the sort orders Reddit offers, each with its text, author, score, awards and the first replies beneath it. Page through all of them with `cursor`; list every reply beneath a comment with `/reddit/list-comment-replies`. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/reddit/list-post-comments",
 		"fields": [
@@ -2811,6 +2811,70 @@ export const endpoints: CatalogEndpoint[] = [
 				"description": "Number of results to return (1–25). Defaults to 25.",
 				"required": false,
 				"defaultLabel": "25",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "reddit_list_comment_replies",
+		"platform": "Reddit",
+		"title": "List every reply beneath a Reddit comment",
+		"description": "List every reply beneath a Reddit comment, at any depth, including the ones Reddit hides behind \"more replies\", each with its text, author, score, depth and the comment it answers. Page through them with `cursor`. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/reddit/list-comment-replies",
+		"fields": [
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "permalink",
+				"description": "Permalink of the Reddit comment whose replies to list — an absolute URL or a site-relative path, e.g. \"/r/programming/comments/1u3a0cd/title/labc123/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "sort",
+				"description": "Ordering of the replies. Defaults to the subreddit's suggested sort, usually \"best\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"best",
+					"top",
+					"new",
+					"controversial",
+					"old",
+					"qa"
+				]
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–10). Defaults to 10.",
+				"required": false,
+				"defaultLabel": "10",
 				"type": "number",
 				"integer": true
 			},
@@ -4312,7 +4376,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "username",
-				"description": "GitHub username (login), or the profile link, e.g. \"torvalds\" or \"https://github.com/torvalds\".",
+				"description": "GitHub username or organization login, or the profile link, e.g. \"torvalds\", \"vercel\" or \"https://github.com/torvalds\".",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -4394,7 +4458,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "username",
-				"description": "GitHub username (login), or the profile link, e.g. \"torvalds\" or \"https://github.com/torvalds\".",
+				"description": "GitHub username or organization login, or the profile link, e.g. \"torvalds\", \"vercel\" or \"https://github.com/torvalds\".",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -4506,7 +4570,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "username",
-				"description": "GitHub username (login), or the profile link, e.g. \"torvalds\" or \"https://github.com/torvalds\".",
+				"description": "GitHub username or organization login, or the profile link, e.g. \"torvalds\", \"vercel\" or \"https://github.com/torvalds\".",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -10243,7 +10307,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "url",
-				"description": "Link to the video or reel, e.g. \"https://www.facebook.com/reel/1196498732708107\", a /videos/ or /watch/?v= link, a share link such as \"https://www.facebook.com/share/r/1AbCdEfGhJ/\", or the numeric video ID.",
+				"description": "Link to the video or reel, e.g. \"https://www.facebook.com/reel/1196498732708107\", a /videos/ or /watch/?v= link, a share link such as \"https://www.facebook.com/share/r/1AbCdEfGhJ/\", a post link that opens a video, or the numeric video ID.",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
