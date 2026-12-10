@@ -11156,7 +11156,7 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "category",
-				"description": "Only list items in this Marketplace category: its name as in a Marketplace category link, or its numeric `categoryId` from a listing, e.g. \"vehicles\", \"electronics\" or \"807311116002614\". Required when `query` is left out.",
+				"description": "Only list items in this Marketplace category: its name as in a Marketplace category link, or its numeric `categoryId` from a listing. Names include \"vehicles\", \"propertyrentals\", \"propertyforsale\", \"electronics\", \"apparel\", \"home\", \"garden\", \"hobbies\", \"entertainment\", \"family\", \"classifieds\", \"instruments\", \"pets\", \"sports\", \"toys\" and \"free\". Required when `query` is left out.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "string",
@@ -11201,6 +11201,236 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "number",
 				"integer": true
+			},
+			{
+				"name": "sort",
+				"description": "Order of the listings: \"relevance\", \"newest\" first, \"price_low\" or \"price_high\" first, or \"nearest\" first. Defaults to \"relevance\".",
+				"required": false,
+				"defaultLabel": "relevance",
+				"type": "enum",
+				"options": [
+					"relevance",
+					"newest",
+					"price_low",
+					"price_high",
+					"nearest"
+				]
+			},
+			{
+				"name": "condition",
+				"description": "Only items in these conditions: \"new\", \"used_like_new\", \"used_good\" or \"used_fair\", e.g. [\"new\", \"used_like_new\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "listedWithinDays",
+				"description": "Only listings posted in the last this many days (1–30), e.g. 7.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "delivery",
+				"description": "Only items offered for \"local_pickup\" or for \"shipping\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"local_pickup",
+					"shipping"
+				]
+			},
+			{
+				"name": "availability",
+				"description": "\"available\" listings, or ones already \"sold\". Defaults to \"available\".",
+				"required": false,
+				"defaultLabel": "available",
+				"type": "enum",
+				"options": [
+					"available",
+					"sold"
+				]
+			},
+			{
+				"name": "vehicle",
+				"description": "Vehicle filters. They only match vehicle listings, so use them with `category` \"vehicles\" or a vehicle `query`.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "make",
+						"description": "Make: its name or numeric ID, e.g. \"Honda\" or \"Mercedes-Benz\". It matches listings whose seller picked the make from Marketplace's list; add the make to `query` to also find listings where the seller typed it in.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "model",
+						"description": "Model of `make`: its name or numeric ID, e.g. \"Civic\". Needs `make`.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "minYear",
+						"description": "Oldest model year, e.g. 2015.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "maxYear",
+						"description": "Newest model year, e.g. 2020.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "minMileage",
+						"description": "Lowest odometer reading, in miles or kilometers as the country uses.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "maxMileage",
+						"description": "Highest odometer reading, in miles or kilometers as the country uses, e.g. 100000.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "transmission",
+						"description": "Transmission: \"automatic\" or \"manual\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"automatic",
+							"manual"
+						]
+					},
+					{
+						"name": "sellerType",
+						"description": "Who sells it: a \"private\" seller or a \"dealership\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"private",
+							"dealership"
+						]
+					}
+				]
+			},
+			{
+				"name": "rental",
+				"description": "Rental filters. Use them with `category` \"propertyrentals\" and no `query`; `condition`, `listedWithinDays`, `delivery`, `availability` and `vehicle` do not apply to rentals.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "minBedrooms",
+						"description": "Fewest bedrooms, e.g. 2.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "maxBedrooms",
+						"description": "Most bedrooms, e.g. 3.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "minBathrooms",
+						"description": "Fewest bathrooms, in steps of 0.5, e.g. 1.5.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": false
+					},
+					{
+						"name": "propertyType",
+						"description": "Kind of place: \"apartment\" (apartment or condo), \"house\" or \"townhouse\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"apartment",
+							"house",
+							"townhouse"
+						]
+					},
+					{
+						"name": "minSize",
+						"description": "Smallest floor area, in square feet or square meters as the country uses.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "maxSize",
+						"description": "Largest floor area, in square feet or square meters as the country uses.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "pets",
+						"description": "Only places that allow these pets, e.g. [\"dogs\"].",
+						"required": false,
+						"defaultLabel": null,
+						"type": "stringArray"
+					},
+					{
+						"name": "furnished",
+						"description": "true to list only furnished places.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "boolean"
+					},
+					{
+						"name": "privateRoom",
+						"description": "true to list only private rooms.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "boolean"
+					},
+					{
+						"name": "bathroomType",
+						"description": "For private rooms, whether the bathroom is \"private\" or \"shared\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"private",
+							"shared"
+						]
+					},
+					{
+						"name": "individualsOnly",
+						"description": "true to list only places offered by individuals, not businesses.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "boolean"
+					}
+				]
 			},
 			{
 				"name": "count",
