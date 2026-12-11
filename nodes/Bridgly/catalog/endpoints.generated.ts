@@ -3934,7 +3934,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_search_users",
 		"platform": "X (Twitter)",
 		"title": "Search X users",
-		"description": "Search X accounts by name or keyword. Each result includes the handle, display name, bio, location, website, avatar and follower, following and tweet counts. Costs 1 credit per request.",
+		"description": "Search X accounts by name or keyword. Each result includes the handle, display name, bio, location, website, avatar and follower, following and tweet counts. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/search/users",
 		"fields": [
