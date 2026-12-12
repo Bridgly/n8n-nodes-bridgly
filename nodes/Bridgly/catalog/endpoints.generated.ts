@@ -412,7 +412,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "start",
-				"description": "Number of results to skip. Defaults to 0.",
+				"description": "Number of top-level comments to skip (those with a null `parentCommentId`). Defaults to 0.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "number",
@@ -428,7 +428,7 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–100). Defaults to 10.",
+				"description": "Number of top-level comments to return (1–100), each followed by the replies LinkedIn shows beneath it. Defaults to 10.",
 				"required": false,
 				"defaultLabel": "10",
 				"type": "number",
@@ -564,18 +564,10 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "linkedin_get_profile_experience",
 		"platform": "LinkedIn",
 		"title": "List the work experience of a LinkedIn profile",
-		"description": "List every position on a LinkedIn member's profile, including roles the full profile leaves out. Each position includes the title, company with its link and logo, employment type, location, dates and description. `count` sets how many companies come back, each with every position held there; page on with the `nextStart` from the previous response. Costs 1 credit per request.",
+		"description": "List every position on a LinkedIn member's profile, including roles the full profile leaves out. Each position includes the title, company with its link and logo, employment type, location, dates and description. Every position comes back in one call. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/linkedin/get-profile-experience",
 		"fields": [
-			{
-				"name": "start",
-				"description": "Number of results to skip. Defaults to 0.",
-				"required": false,
-				"defaultLabel": null,
-				"type": "number",
-				"integer": true
-			},
 			{
 				"name": "publicId",
 				"description": "The member public identity, or the profile link itself, e.g. \"williamhgates\" or \"https://www.linkedin.com/in/williamhgates\".",
@@ -583,14 +575,6 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
-			},
-			{
-				"name": "count",
-				"description": "Number of companies to return (1–100), each with every position held there. Defaults to 100.",
-				"required": false,
-				"defaultLabel": "100",
-				"type": "number",
-				"integer": true
 			},
 			{
 				"name": "cacheMaxAgeHours",
@@ -2691,7 +2675,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_post",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit post with its comments",
-		"description": "Get a Reddit post from its URL together with its comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus the comment thread. Costs 0.5 credits per request.",
+		"description": "Get a Reddit post from its URL together with its first comments. Returns the title, body, author, subreddit, score, upvote ratio, comment count and links, plus up to 50 comments from the top of the thread, replies included, nested under the comments they answer. To read every comment, use `/reddit/list-post-comments`. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-post",
 		"fields": [
@@ -2739,7 +2723,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_get_comment",
 		"platform": "Reddit",
 		"title": "Fetch a single Reddit comment with its thread",
-		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and the replies beneath it. Costs 0.5 credits per request.",
+		"description": "Get a single Reddit comment from its permalink, together with the post it was left on and up to 50 of the replies beneath it, nested under the comments they answer. To list every reply, use `/reddit/list-comment-replies`. Costs 0.5 credits per request.",
 		"method": "POST",
 		"path": "/reddit/get-comment",
 		"fields": [
@@ -2787,13 +2771,13 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "reddit_list_post_comments",
 		"platform": "Reddit",
 		"title": "List the comments on a Reddit post",
-		"description": "List the top-level comments on a Reddit post, in any of the sort orders Reddit offers, each with its text, author, score, awards and the first replies beneath it. Page through all of them with `cursor`; load the rest of a comment's replies with `/reddit/get-comment`. Costs 1 credit per request.",
+		"description": "List every comment on a Reddit post, in any of the sort orders Reddit offers, the way the post page loads them. A page holds top-level comments, each with its text, author, score, awards and the first replies beneath it. A comment with replies left out has a `moreRepliesCursor`: send it as `cursor` to load more of its replies, just like clicking \"more replies\". Send `nextCursor` as `cursor` for the next page, and keep going until it is null. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/reddit/list-post-comments",
 		"fields": [
 			{
 				"name": "cursor",
-				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"description": "The previous response's `nextCursor` for the next page, or a comment's `moreRepliesCursor` to load more of that comment's replies. Omit it for the first page of top-level comments.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "string",
@@ -2824,9 +2808,73 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "count",
-				"description": "Number of results to return (1–25). Defaults to 25.",
+				"description": "Number of results to return (1–50). Defaults to 50.",
 				"required": false,
-				"defaultLabel": "25",
+				"defaultLabel": "50",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheMaxAgeHours",
+				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "cacheOnly",
+				"description": "Return only a cached result, never fresh data. With `cacheMaxAgeHours`, only one that recent; without it, the latest of any age. Responds 404, at no cost, when there is none, e.g. true.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			}
+		]
+	},
+	{
+		"id": "reddit_list_comment_replies",
+		"platform": "Reddit",
+		"title": "List every reply beneath a Reddit comment",
+		"description": "List every reply beneath a Reddit comment, at any depth, including the ones Reddit hides behind \"more replies\", as one flat list. Each reply has its text, author, score, depth below the comment and the `parentId` of the comment it answers, so you can rebuild the tree. Send `nextCursor` as `cursor` for the next page and keep going until it is null; a page can hold fewer replies than `count` before the end, because Reddit loads replies in small batches. Costs 1 credit per request.",
+		"method": "POST",
+		"path": "/reddit/list-comment-replies",
+		"fields": [
+			{
+				"name": "cursor",
+				"description": "The previous response's `nextCursor`, to fetch the next page. Omit it for the first page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "permalink",
+				"description": "Permalink of the Reddit comment whose replies to list — an absolute URL or a site-relative path, e.g. \"/r/programming/comments/1u3a0cd/title/labc123/\".",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "sort",
+				"description": "Ordering of the replies. Defaults to the subreddit's suggested sort, usually \"best\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"best",
+					"top",
+					"new",
+					"controversial",
+					"old",
+					"qa"
+				]
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–50). Defaults to 50.",
+				"required": false,
+				"defaultLabel": "50",
 				"type": "number",
 				"integer": true
 			},
@@ -3886,7 +3934,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "x_search_users",
 		"platform": "X (Twitter)",
 		"title": "Search X users",
-		"description": "Search X accounts by name or keyword. Each result includes the handle, display name, bio, location, website, avatar and follower, following and tweet counts. Costs 1 credit per request.",
+		"description": "Search X accounts by name or keyword. Each result includes the handle, display name, bio, location, website, avatar and follower, following and tweet counts. Costs 0.25 credits per result returned, with a minimum of 0.25 credits per request.",
 		"method": "POST",
 		"path": "/x/search/users",
 		"fields": [
@@ -4328,7 +4376,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "username",
-				"description": "GitHub username (login), or the profile link, e.g. \"torvalds\" or \"https://github.com/torvalds\".",
+				"description": "GitHub username or organization login, or the profile link, e.g. \"torvalds\", \"vercel\" or \"https://github.com/torvalds\".",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -4410,7 +4458,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "username",
-				"description": "GitHub username (login), or the profile link, e.g. \"torvalds\" or \"https://github.com/torvalds\".",
+				"description": "GitHub username or organization login, or the profile link, e.g. \"torvalds\", \"vercel\" or \"https://github.com/torvalds\".",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -4522,7 +4570,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "username",
-				"description": "GitHub username (login), or the profile link, e.g. \"torvalds\" or \"https://github.com/torvalds\".",
+				"description": "GitHub username or organization login, or the profile link, e.g. \"torvalds\", \"vercel\" or \"https://github.com/torvalds\".",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -7164,6 +7212,17 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "sort",
+				"description": "Comment order: \"top\" (Instagram's ranking) or \"newest\" first. Defaults to \"top\".",
+				"required": false,
+				"defaultLabel": "top",
+				"type": "enum",
+				"options": [
+					"top",
+					"newest"
+				]
 			},
 			{
 				"name": "cacheMaxAgeHours",
@@ -10259,7 +10318,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "url",
-				"description": "Link to the video or reel, e.g. \"https://www.facebook.com/reel/1196498732708107\", a /videos/ or /watch/?v= link, a share link such as \"https://www.facebook.com/share/r/1AbCdEfGhJ/\", or the numeric video ID.",
+				"description": "Link to the video or reel, e.g. \"https://www.facebook.com/reel/1196498732708107\", a /videos/ or /watch/?v= link, a share link such as \"https://www.facebook.com/share/r/1AbCdEfGhJ/\", a post link that opens a video, or the numeric video ID.",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -11097,7 +11156,7 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "category",
-				"description": "Only list items in this Marketplace category: its name as in a Marketplace category link, or its numeric `categoryId` from a listing, e.g. \"vehicles\", \"electronics\" or \"807311116002614\". Required when `query` is left out.",
+				"description": "Only list items in this Marketplace category: its name as in a Marketplace category link, or its numeric `categoryId` from a listing. Names include \"vehicles\", \"propertyrentals\", \"propertyforsale\", \"electronics\", \"apparel\", \"home\", \"garden\", \"hobbies\", \"entertainment\", \"family\", \"classifieds\", \"instruments\", \"pets\", \"sports\", \"toys\" and \"free\". Required when `query` is left out.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "string",
@@ -11142,6 +11201,236 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "number",
 				"integer": true
+			},
+			{
+				"name": "sort",
+				"description": "Order of the listings: \"relevance\", \"newest\" first, \"price_low\" or \"price_high\" first, or \"nearest\" first. Defaults to \"relevance\".",
+				"required": false,
+				"defaultLabel": "relevance",
+				"type": "enum",
+				"options": [
+					"relevance",
+					"newest",
+					"price_low",
+					"price_high",
+					"nearest"
+				]
+			},
+			{
+				"name": "condition",
+				"description": "Only items in these conditions: \"new\", \"used_like_new\", \"used_good\" or \"used_fair\", e.g. [\"new\", \"used_like_new\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "listedWithinDays",
+				"description": "Only listings posted in the last this many days (1–30), e.g. 7.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "delivery",
+				"description": "Only items offered for \"local_pickup\" or for \"shipping\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"local_pickup",
+					"shipping"
+				]
+			},
+			{
+				"name": "availability",
+				"description": "\"available\" listings, or ones already \"sold\". Defaults to \"available\".",
+				"required": false,
+				"defaultLabel": "available",
+				"type": "enum",
+				"options": [
+					"available",
+					"sold"
+				]
+			},
+			{
+				"name": "vehicle",
+				"description": "Vehicle filters. They only match vehicle listings, so use them with `category` \"vehicles\" or a vehicle `query`.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "make",
+						"description": "Make: its name or numeric ID, e.g. \"Honda\" or \"Mercedes-Benz\". It matches listings whose seller picked the make from Marketplace's list; add the make to `query` to also find listings where the seller typed it in.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "model",
+						"description": "Model of `make`: its name or numeric ID, e.g. \"Civic\". Needs `make`.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "minYear",
+						"description": "Oldest model year, e.g. 2015.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "maxYear",
+						"description": "Newest model year, e.g. 2020.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "minMileage",
+						"description": "Lowest odometer reading, in miles or kilometers as the country uses.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "maxMileage",
+						"description": "Highest odometer reading, in miles or kilometers as the country uses, e.g. 100000.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "transmission",
+						"description": "Transmission: \"automatic\" or \"manual\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"automatic",
+							"manual"
+						]
+					},
+					{
+						"name": "sellerType",
+						"description": "Who sells it: a \"private\" seller or a \"dealership\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"private",
+							"dealership"
+						]
+					}
+				]
+			},
+			{
+				"name": "rental",
+				"description": "Rental filters. Use them with `category` \"propertyrentals\" and no `query`; `condition`, `listedWithinDays`, `delivery`, `availability` and `vehicle` do not apply to rentals.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "minBedrooms",
+						"description": "Fewest bedrooms, e.g. 2.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "maxBedrooms",
+						"description": "Most bedrooms, e.g. 3.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "minBathrooms",
+						"description": "Fewest bathrooms, in steps of 0.5, e.g. 1.5.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": false
+					},
+					{
+						"name": "propertyType",
+						"description": "Kind of place: \"apartment\" (apartment or condo), \"house\" or \"townhouse\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"apartment",
+							"house",
+							"townhouse"
+						]
+					},
+					{
+						"name": "minSize",
+						"description": "Smallest floor area, in square feet or square meters as the country uses.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "maxSize",
+						"description": "Largest floor area, in square feet or square meters as the country uses.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": true
+					},
+					{
+						"name": "pets",
+						"description": "Only places that allow these pets, e.g. [\"dogs\"].",
+						"required": false,
+						"defaultLabel": null,
+						"type": "stringArray"
+					},
+					{
+						"name": "furnished",
+						"description": "true to list only furnished places.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "boolean"
+					},
+					{
+						"name": "privateRoom",
+						"description": "true to list only private rooms.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "boolean"
+					},
+					{
+						"name": "bathroomType",
+						"description": "For private rooms, whether the bathroom is \"private\" or \"shared\".",
+						"required": false,
+						"defaultLabel": null,
+						"type": "enum",
+						"options": [
+							"private",
+							"shared"
+						]
+					},
+					{
+						"name": "individualsOnly",
+						"description": "true to list only places offered by individuals, not businesses.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "boolean"
+					}
+				]
 			},
 			{
 				"name": "count",
