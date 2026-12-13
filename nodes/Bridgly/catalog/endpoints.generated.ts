@@ -4022,7 +4022,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "userId",
-				"description": "Numeric user ID (rest_id) whose tweets to list, e.g. \"44196397\". Look it up from a handle with get-user.",
+				"description": "The user, as a handle with or without the @, a profile link or the numeric user ID (rest_id), e.g. \"elonmusk\", \"https://x.com/elonmusk\" or \"44196397\". A value of digits only is read as a user ID.",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -4071,7 +4071,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "userId",
-				"description": "Numeric user ID (rest_id) whose tweets to list, e.g. \"44196397\". Look it up from a handle with get-user.",
+				"description": "The user, as a handle with or without the @, a profile link or the numeric user ID (rest_id), e.g. \"elonmusk\", \"https://x.com/elonmusk\" or \"44196397\". A value of digits only is read as a user ID.",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -4120,7 +4120,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "userId",
-				"description": "Numeric user ID (rest_id) whose tweets to list, e.g. \"44196397\". Look it up from a handle with get-user.",
+				"description": "The user, as a handle with or without the @, a profile link or the numeric user ID (rest_id), e.g. \"elonmusk\", \"https://x.com/elonmusk\" or \"44196397\". A value of digits only is read as a user ID.",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -4169,7 +4169,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "userId",
-				"description": "Numeric user ID (rest_id) whose tweets to list, e.g. \"44196397\". Look it up from a handle with get-user.",
+				"description": "The user, as a handle with or without the @, a profile link or the numeric user ID (rest_id), e.g. \"elonmusk\", \"https://x.com/elonmusk\" or \"44196397\". A value of digits only is read as a user ID.",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
@@ -4218,7 +4218,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"fields": [
 			{
 				"name": "userId",
-				"description": "Numeric user ID (rest_id) whose tweets to list, e.g. \"44196397\". Look it up from a handle with get-user.",
+				"description": "The user, as a handle with or without the @, a profile link or the numeric user ID (rest_id), e.g. \"elonmusk\", \"https://x.com/elonmusk\" or \"44196397\". A value of digits only is read as a user ID.",
 				"required": true,
 				"defaultLabel": null,
 				"type": "string",
