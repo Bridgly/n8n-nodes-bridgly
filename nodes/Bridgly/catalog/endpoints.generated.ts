@@ -2672,6 +2672,319 @@ export const endpoints: CatalogEndpoint[] = [
 		]
 	},
 	{
+		"id": "linkedin_company_followers_start_job",
+		"platform": "LinkedIn",
+		"title": "Start collecting the followers of a LinkedIn company page",
+		"description": "Start a background job that collects the people who follow any LinkedIn company page, up to 2,500 per job, optionally narrowed with the Sales Navigator lead filters (title, seniority, function, region, industry and more). This is not an instant endpoint: it returns a job at once, and the followers are collected in the background. Most jobs finish in about 10 minutes, and every job ends within 12 hours. Read the followers with the Get Company Followers Job endpoint (polling every few minutes is enough), or pass `webhookUrl` to receive them as they are collected. Starting a job holds the price of every follower asked for; when the job ends you are charged only for the followers it collected and the rest returns to your balance. A job and its followers are kept for 30 days. Costs 3 credits per result returned, with a minimum of 3 credits per request.",
+		"method": "POST",
+		"path": "/linkedin/company-followers/start-job",
+		"fields": [
+			{
+				"name": "keyword",
+				"description": "Free-text keyword or boolean query across profiles, e.g. \"software engineer\" or \"CTO AND fintech\". Optional when at least one filter is provided.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "currentCompanies",
+				"description": "Include leads currently at these companies — accepts numeric company IDs (e.g. \"2135371\" from the Sales Navigator company typeahead), organization URNs, or company names (e.g. \"Stripe\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCurrentCompanies",
+				"description": "Exclude leads currently at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "pastCompanies",
+				"description": "Include leads who previously worked at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedPastCompanies",
+				"description": "Exclude leads who previously worked at these companies (numeric company IDs, organization URNs, or company names).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyHeadcounts",
+				"description": "Filter by current employer headcount brackets.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyTypes",
+				"description": "Filter by current employer ownership/organization type.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "companyHeadquartersIds",
+				"description": "Include leads whose current company is headquartered in these geo IDs (from the filter autocomplete endpoint with `type: \"region\"`, e.g. \"102277331\").",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCompanyHeadquartersIds",
+				"description": "Exclude leads whose current company is headquartered in these geo IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "functions",
+				"description": "Include leads in these job functions / departments.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedFunctions",
+				"description": "Exclude leads in these job functions / departments.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "currentTitles",
+				"description": "Include leads with these current job titles — accepts title text (e.g. \"Software Engineer\", \"VP of Sales\") or numeric title IDs from the filter autocomplete endpoint (`type: \"title\"`).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedCurrentTitles",
+				"description": "Exclude leads with these current job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "pastTitles",
+				"description": "Include leads who previously held these job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedPastTitles",
+				"description": "Exclude leads who previously held these job titles (title text or numeric title IDs).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "seniorityLevels",
+				"description": "Include leads at these seniority levels.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedSeniorityLevels",
+				"description": "Exclude leads at these seniority levels.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsAtCurrentCompany",
+				"description": "Filter by tenure at current company.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsInCurrentPosition",
+				"description": "Filter by tenure in current role.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "yearsOfExperience",
+				"description": "Filter by total years of professional experience.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "regionIds",
+				"description": "Include leads located in these geo IDs (from the filter autocomplete endpoint with `type: \"region\"`, e.g. \"102277331\" for San Francisco).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedRegionIds",
+				"description": "Exclude leads located in these geo IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "postalCode",
+				"description": "Filter leads within a mile radius of a postal code.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "location",
+						"description": "Postal code text (e.g. \"94105\") or a postal-code geo ID from the filter autocomplete endpoint with `type: \"postal_code\"` (e.g. \"102658434\").",
+						"required": true,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					},
+					{
+						"name": "radiusMiles",
+						"description": "Search radius in miles around the postal code: 1, 5, 10, 25, 35, 50, 75 or 100. Defaults to 5.",
+						"required": false,
+						"defaultLabel": null,
+						"type": "string",
+						"input": "text"
+					}
+				]
+			},
+			{
+				"name": "industries",
+				"description": "Include leads in these industries, e.g. [\"software-development\"].",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedIndustries",
+				"description": "Exclude leads in these industries.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "firstName",
+				"description": "Filter leads by first name, e.g. \"John\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "lastName",
+				"description": "Filter leads by last name, e.g. \"Smith\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "profileLanguages",
+				"description": "Filter by LinkedIn profile language.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "schoolIds",
+				"description": "Include leads who attended these school IDs (from the filter autocomplete endpoint with `type: \"school\"` or `/linkedin/search/schools`, e.g. \"1792\" for Stanford University).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "excludedSchoolIds",
+				"description": "Exclude leads who attended these school IDs.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "stringArray"
+			},
+			{
+				"name": "changedJobsRecently",
+				"description": "When true, only return leads who changed jobs in the last 90 days.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "postedOnLinkedInRecently",
+				"description": "When true, only return leads who posted on LinkedIn in the last 30 days.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
+				"name": "company",
+				"description": "The company whose followers to collect: its numeric LinkedIn company ID (e.g. \"1441\"), its universal name (the slug in linkedin.com/company/<universalName>, e.g. \"openai\") or its company page link.",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "count",
+				"description": "How many followers to collect (1–2500). Defaults to 100. The job ends early when fewer followers match.",
+				"required": false,
+				"defaultLabel": "100",
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "webhookUrl",
+				"description": "An HTTPS URL to receive followers as they are collected. Each batch is sent as a JSON POST with the job and its new followers, and a last POST with no followers tells you the job ended. Omit it to fetch followers with the Get Company Followers Job endpoint instead.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			}
+		]
+	},
+	{
+		"id": "linkedin_company_followers_get_job",
+		"platform": "LinkedIn",
+		"title": "Get a LinkedIn company followers job and its followers",
+		"description": "Get a company followers job started with the Start Company Followers Job endpoint: its status, how many followers it has collected, and one page of them in the order they were collected, with name, headline, location and current positions. Followers appear while the job runs; once its status is \"completed\" or \"failed\" no more arrive. Jobs are slow by design (about 10 minutes on average, at most 12 hours), so poll every few minutes. Free to call. Costs 0 credits per request.",
+		"method": "POST",
+		"path": "/linkedin/company-followers/get-job",
+		"fields": [
+			{
+				"name": "jobId",
+				"description": "The `jobId` the Start Company Followers Job endpoint returned.",
+				"required": true,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "start",
+				"description": "Number of results to skip (0–2499). Defaults to 0.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "number",
+				"integer": true
+			},
+			{
+				"name": "count",
+				"description": "Number of results to return (1–100). Defaults to 100.",
+				"required": false,
+				"defaultLabel": "100",
+				"type": "number",
+				"integer": true
+			}
+		]
+	},
+	{
 		"id": "reddit_get_post",
 		"platform": "Reddit",
 		"title": "Fetch a Reddit post with its comments",
