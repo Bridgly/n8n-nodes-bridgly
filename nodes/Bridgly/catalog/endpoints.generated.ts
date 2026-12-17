@@ -11149,6 +11149,49 @@ export const endpoints: CatalogEndpoint[] = [
 				"integer": true
 			},
 			{
+				"name": "sortBy",
+				"description": "Order of the results: most relevant first (\"relevance\") or recent first (\"recent\"). Facebook orders \"recent\" roughly rather than strictly by date. Defaults to \"relevance\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"relevance",
+					"recent"
+				]
+			},
+			{
+				"name": "startDate",
+				"description": "Only return results posted on or after this date (YYYY-MM-DD), e.g. \"2026-01-01\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "date"
+			},
+			{
+				"name": "endDate",
+				"description": "Only return results posted on or before this date (YYYY-MM-DD), e.g. \"2026-03-31\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "date"
+			},
+			{
+				"name": "authorId",
+				"description": "Only return posts by this person or Page: their numeric Facebook ID, e.g. the `author.id` of a result.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "locationId",
+				"description": "Only return posts tagged at this place: its numeric ID, as returned by the location search, e.g. \"106224666074625\" for Austin, Texas.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
 				"name": "cacheMaxAgeHours",
 				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
 				"required": false,
@@ -11196,6 +11239,30 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": "8",
 				"type": "number",
 				"integer": true
+			},
+			{
+				"name": "locationId",
+				"description": "Only return people who live in this city: its numeric ID, as returned by the location search, e.g. \"106224666074625\" for Austin, Texas.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "employerId",
+				"description": "Only return people who work at this company: the numeric ID of its Page, e.g. the `id` of a Page search result.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "schoolId",
+				"description": "Only return people who studied at this school: the numeric ID of its Page, e.g. the `id` of a Page search result.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
 			},
 			{
 				"name": "cacheMaxAgeHours",
@@ -11247,6 +11314,29 @@ export const endpoints: CatalogEndpoint[] = [
 				"integer": true
 			},
 			{
+				"name": "category",
+				"description": "Only return Pages in this category: \"local_business\" (local business or place), \"company\" (company, organization or institution), \"brand\" (brand or product), \"public_figure\" (artist, band or public figure), \"entertainment\" or \"cause\" (cause or community).",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"local_business",
+					"company",
+					"brand",
+					"public_figure",
+					"entertainment",
+					"cause"
+				]
+			},
+			{
+				"name": "locationId",
+				"description": "Only return Pages in this city: its numeric ID, as returned by the location search, e.g. \"106224666074625\" for Austin, Texas.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
 				"name": "cacheMaxAgeHours",
 				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
 				"required": false,
@@ -11296,6 +11386,21 @@ export const endpoints: CatalogEndpoint[] = [
 				"integer": true
 			},
 			{
+				"name": "locationId",
+				"description": "Only return groups in this city: its numeric ID, as returned by the location search, e.g. \"106224666074625\" for Austin, Texas.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "text"
+			},
+			{
+				"name": "publicOnly",
+				"description": "Only return public groups. Defaults to false.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "boolean"
+			},
+			{
 				"name": "cacheMaxAgeHours",
 				"description": "Accept a cached result up to this many hours old, at no cost; its `cachedAt` says when it was fetched. Without one that recent, fresh data is fetched at the normal price. Leave it out to always get fresh data, e.g. 24.",
 				"required": false,
@@ -11343,6 +11448,33 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": "8",
 				"type": "number",
 				"integer": true
+			},
+			{
+				"name": "sortBy",
+				"description": "Order of the results: most relevant first (\"relevance\") or recent first (\"recent\"). Facebook orders \"recent\" roughly rather than strictly by date. Defaults to \"relevance\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"relevance",
+					"recent"
+				]
+			},
+			{
+				"name": "startDate",
+				"description": "Only return results posted on or after this date (YYYY-MM-DD), e.g. \"2026-01-01\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "date"
+			},
+			{
+				"name": "endDate",
+				"description": "Only return results posted on or before this date (YYYY-MM-DD), e.g. \"2026-03-31\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "string",
+				"input": "date"
 			},
 			{
 				"name": "cacheMaxAgeHours",
