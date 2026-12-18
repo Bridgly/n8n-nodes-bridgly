@@ -7453,14 +7453,14 @@ export const endpoints: CatalogEndpoint[] = [
 				"fields": [
 					{
 						"name": "fetchFullFollowing",
-						"description": "Return every account the user follows in one response, ignoring `count` and `cursor`. When the list comes back shorter than the following count on the profile, it is checked again to find the accounts missing from it.",
+						"description": "Return every account the user follows in one response, ignoring `count` and `cursor`.",
 						"required": true,
 						"defaultLabel": null,
 						"type": "boolean"
 					},
 					{
 						"name": "maxCredits",
-						"description": "The most credits this request may spend, held from your balance while it runs; whatever it does not use is returned. The list costs 1 credit per 10 accounts, and checking it again costs 1 credit per 30 accounts checked, until it is complete or this budget runs out. Must cover the full list at 1 credit per 10 accounts, e.g. at least 48 for an account following 478.",
+						"description": "The most credits this request may spend; unused credits are returned. The list costs 1 credit per 10 accounts, and in rare cases more to cover the full following. Must be at least 1 credit per 10 accounts, e.g. 48 for an account following 478.",
 						"required": true,
 						"defaultLabel": null,
 						"type": "number",
