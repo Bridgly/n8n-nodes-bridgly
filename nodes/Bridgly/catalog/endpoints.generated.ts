@@ -7446,7 +7446,7 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "fullList",
-				"description": "Fetch the whole following list in one response instead of a page.",
+				"description": "Fetch the whole following list in one response instead of a page. It counts toward your rate limit as about one request per 200 accounts, not as one request; a list that takes you over the limit returns a `429` and costs nothing.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "object",
