@@ -7416,7 +7416,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "instagram_following",
 		"platform": "Instagram",
 		"title": "Instagram: Get paginated users followed by the user",
-		"description": "List the accounts an Instagram user follows, with each account's username, full name, profile picture and whether it is private or verified. Page through the list with `cursor`. Costs 1 credit per request.",
+		"description": "List the accounts an Instagram user follows, with each account's username, full name, profile picture and whether it is private or verified. Page through the list with `cursor`, or get all of it in one response with `fullList`, within a credit budget you set. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/instagram/following",
 		"fields": [
@@ -7443,6 +7443,30 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "fullList",
+				"description": "Fetch the whole following list in one response instead of a page.",
+				"required": false,
+				"defaultLabel": null,
+				"type": "object",
+				"fields": [
+					{
+						"name": "fetchFullFollowing",
+						"description": "Return every account the user follows in one response, ignoring `count` and `cursor`. When the list comes back shorter than the following count on the profile, it is checked again to find the accounts missing from it.",
+						"required": true,
+						"defaultLabel": null,
+						"type": "boolean"
+					},
+					{
+						"name": "maxCredits",
+						"description": "The most credits this request may spend, held from your balance while it runs; whatever it does not use is returned. The list costs 1 credit per 10 accounts, and checking it again costs 1 credit per 30 accounts checked, until it is complete or this budget runs out. Must cover the full list at 1 credit per 10 accounts, e.g. at least 48 for an account following 478.",
+						"required": true,
+						"defaultLabel": null,
+						"type": "number",
+						"integer": false
+					}
+				]
 			},
 			{
 				"name": "cacheMaxAgeHours",
