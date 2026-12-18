@@ -7657,7 +7657,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "instagram_hashtag_posts",
 		"platform": "Instagram",
 		"title": "Instagram: List posts with a hashtag",
-		"description": "List the top posts, the newest posts or the Reels on an Instagram hashtag page, with captions, media links, publish times, engagement counts, owner details and the audio each Reel uses. Continue with nextCursor. Costs 1 credit per request.",
+		"description": "List the posts and Reels Instagram shows for a hashtag, with captions, media links, publish times, engagement counts, owner details and the audio each Reel uses. Continue with nextCursor. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/instagram/hashtag-posts",
 		"fields": [
@@ -7668,18 +7668,6 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
-			},
-			{
-				"name": "tab",
-				"description": "Which hashtag tab to list: \"top\" for top posts, \"recent\" for the newest posts, or \"reels\" for Reels. Defaults to \"top\".",
-				"required": false,
-				"defaultLabel": "top",
-				"type": "enum",
-				"options": [
-					"top",
-					"recent",
-					"reels"
-				]
 			},
 			{
 				"name": "count",
