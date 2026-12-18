@@ -7416,7 +7416,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "instagram_following",
 		"platform": "Instagram",
 		"title": "Instagram: Get paginated users followed by the user",
-		"description": "List the accounts an Instagram user follows, with each account's username, full name, profile picture and whether it is private or verified. Page through the list with `cursor`, or get all of it in one response with `fullList`, within a credit budget you set. Costs 1 credit per request.",
+		"description": "List the accounts an Instagram user follows, with each account's username, full name, profile picture and whether it is private or verified. Page through the list with `cursor`, or get all of it in one response with `fullList`. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/instagram/following",
 		"fields": [
@@ -7446,25 +7446,17 @@ export const endpoints: CatalogEndpoint[] = [
 			},
 			{
 				"name": "fullList",
-				"description": "Fetch the whole following list in one response instead of a page. It counts toward your rate limit as about one request per 200 accounts, not as one request; a list that takes you over the limit returns a `429` and costs nothing.",
+				"description": "Fetch the whole following list in one response instead of a page. It costs 1 credit per 10 accounts returned. When accounts are missing from the list, we look for them up to two more times at no extra cost. Each read of the list counts toward your rate limit as about one request per 200 accounts; a list that takes you over the limit returns a `429` and costs nothing.",
 				"required": false,
 				"defaultLabel": null,
 				"type": "object",
 				"fields": [
 					{
 						"name": "fetchFullFollowing",
-						"description": "Return every account the user follows in one response, ignoring `count` and `cursor`.",
+						"description": "Return every account the user follows in one response. `count` is ignored, and `cursor` cannot be used with it.",
 						"required": true,
 						"defaultLabel": null,
 						"type": "boolean"
-					},
-					{
-						"name": "maxCredits",
-						"description": "The most credits this request may spend; unused credits are returned. The list costs 1 credit per 10 accounts, and in rare cases more to cover the full following. Must be at least 1 credit per 10 accounts, e.g. 48 for an account following 478.",
-						"required": true,
-						"defaultLabel": null,
-						"type": "number",
-						"integer": false
 					}
 				]
 			},
