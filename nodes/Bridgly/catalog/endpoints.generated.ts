@@ -6851,7 +6851,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "instagram_user_reels",
 		"platform": "Instagram",
 		"title": "Instagram: List profile Reels",
-		"description": "List Reels from a public Instagram profile with media links, engagement counts, collaborator IDs and owner details. Continue with nextCursor. Instagram may include other profile videos. Costs 1 credit per request.",
+		"description": "List Reels from a public Instagram profile with media links, play, like and comment counts and collaborator IDs. Instagram does not include the caption, posting time, audio or duration in this list; pass a Reel’s shortcode to getPost for them. Continue with nextCursor. Instagram may include other profile videos. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/instagram/user-reels",
 		"fields": [
@@ -7318,7 +7318,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "instagram_user_posts",
 		"platform": "Instagram",
 		"title": "Instagram: Get paginated user posts",
-		"description": "List the posts on an Instagram profile. Each post includes the caption, image or video link, like and comment counts, timestamp and, for videos, the view count. Page through older posts with `cursor`. Costs 1 credit per request.",
+		"description": "List the posts on an Instagram profile. Each post includes the caption, image or video link, like and comment counts, timestamp, for videos the view count, and for Reels the audio. Page through older posts with `cursor`. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/instagram/user-posts",
 		"fields": [
@@ -7481,7 +7481,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "instagram_post",
 		"platform": "Instagram",
 		"title": "Instagram: Get post details by shortcode",
-		"description": "Get an Instagram post or Reel by its shortcode, the code in its link (instagram.com/p/<shortcode>). Returns the caption, image or video link, like and comment counts, timestamp and, for videos, the view count. Costs 1 credit per request.",
+		"description": "Get an Instagram post or Reel by its shortcode, the code in its link (instagram.com/p/<shortcode>). Returns the caption, image or video link, like and comment counts, timestamp and, for videos, the view count, duration and audio. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/instagram/post",
 		"fields": [
