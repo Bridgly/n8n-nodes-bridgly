@@ -11501,7 +11501,7 @@ export const endpoints: CatalogEndpoint[] = [
 		"id": "facebook_search_hashtag",
 		"platform": "Facebook",
 		"title": "Search a Facebook hashtag",
-		"description": "List the public posts on a Facebook hashtag page, as Facebook ranks them, with their text, author, date, media, reactions, comment and share counts. Page through the posts with `cursor`. Costs 1 credit per request.",
+		"description": "List the public posts on a Facebook hashtag page, most relevant or recent first, with their text, author, date, media, reactions, comment and share counts. Page through the posts with `cursor`. Costs 1 credit per request.",
 		"method": "POST",
 		"path": "/facebook/search/hashtag",
 		"fields": [
@@ -11520,6 +11520,17 @@ export const endpoints: CatalogEndpoint[] = [
 				"defaultLabel": null,
 				"type": "string",
 				"input": "text"
+			},
+			{
+				"name": "sortBy",
+				"description": "Order of the results: most relevant first (\"relevance\") or recent first (\"recent\"). Facebook orders \"recent\" roughly rather than strictly by date. Defaults to \"relevance\".",
+				"required": false,
+				"defaultLabel": null,
+				"type": "enum",
+				"options": [
+					"relevance",
+					"recent"
+				]
 			},
 			{
 				"name": "count",
